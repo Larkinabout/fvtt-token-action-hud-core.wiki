@@ -133,6 +133,12 @@ Provides common functions.
   * `tokenId`: The token id.
 * `getControlledTokens()`: Returns a list of controlled token objects.
 * `getFirstControlledToken()`: Returns the first controlled token object.
+* `i18n(toTranslate)`: A shorthand for Foundry VTT's `game.i18n.localize()` function.
+  * `toTranslate`: The value to translate.
+* `isModuleActive(moduleId)`: Returns a boolean for whther the module is active.
+  `moduleId`: The module id.
+* `getModuleTitle(moduleId)`: Returns the module's title.
+  * `moduleId`: The module id. 
 * `getSetting(key, defaultValue = null)`: Returns the setting's value for the Token Action HUD Core module.
   * `key`: The setting.
   * `defaultValue`: The default value to return if the setting does not exist.
@@ -146,14 +152,21 @@ Provides common functions.
   * `value`: The value to set.
 * `unsetUserFlag(key)`: Unsets the user flag for the Token Action HUD Core module.
   * `key`: The flag.
-* `i18n(toTranslate)`: A shorthand for Foundry VTT's `game.i18n.localize()` function.
-  * `toTranslate`: The value to translate.
-* `isModuleActive(moduleId)`: Returns a boolean for whther the module is active.
-  `moduleId`: The module id.
-* `getModuleTitle(moduleId)`: Returns the module's title.
-  * `moduleId`: The module id. 
 
 ## Logger
+
+Logs messages to the console
+
+### Available Methods
+* `info(message, notify = false)`: Log an info message to the console.
+  * `message`: The message.
+  * `notify`: Optional. Whether to notify the user.
+* `error(message, notify = false)`: Log an error message to the console.
+  * `message`: The message.
+  * `notify`: Optional. Whether to notify the user.
+* `debug(message, data)`: Log a debug message to the console where the 'Enable Debugging' module setting is enabled.
+  * `message`: The message.
+  * `data`: Optional. The data to include.
 
 ### Import Token Action HUD Core Classes Example
 ```js
