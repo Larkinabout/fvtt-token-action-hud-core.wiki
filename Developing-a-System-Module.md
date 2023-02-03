@@ -108,7 +108,51 @@ Registers key presses, handles core-defined actions and calls the TAH system mod
 * `shift`: Boolean. Whether the SHIFT key was pressed when the button was clicked.
 
 ## SystemManager
+
+Intialises core and system classes.
+
 ## Utils
+
+Provides common functions.
+
+### Available Methods
+
+* `checkAllow(userRole)`: Returns a boolean for whether the user is allowed to use the HUD.
+  * `userRole`: The user role as obtained with `game.user.role`.
+* `deepClone(original, options)`: A copy of Foundry VTT's `deepClone` function.
+* `getActor(actorId, tokenId)`: Returns the actor object either from the actor id or token id.
+  * `actorId`: The actor id.
+  * `tokenId`: The token id.
+* `getImage(entity, defaultImages = [])`: Return the image url from an entity (actor, token, item, etc.).
+  * `entity`: The entity object (actor, token, item, etc.).
+  * `defaultImages`: A list of default images to not return if the entity uses one.
+* `getItem(actor, itemId)`: Return the item object from the actor.
+  * `actor`: The actor object.
+  * `itemId`: The item id.
+* `getToken(tokenId)`: Return the token object.
+  * `tokenId`: The token id.
+* `getControlledTokens()`: Returns a list of controlled token objects.
+* `getFirstControlledToken()`: Returns the first controlled token object.
+* `getSetting(key, defaultValue = null)`: Returns the setting's value for the Token Action HUD Core module.
+  * `key`: The setting.
+  * `defaultValue`: The default value to return if the setting does not exist.
+* `setSetting(key, value)`: Sets the setting's value for the Token Action HUD core module.
+  * `key`: The setting.
+  * `value`: The value to set.
+* `getUserFlag(key)`: Returns the user flag's value for the Token Action HUD Core module.
+  * `key`: The flag.
+* `setUserFlag(key, value)`: Sets the user flag's value for the Token Action HUD Core module.
+  * `key`: The flag'
+  * `value`: The value to set.
+* `unsetUserFlag(key)`: Unsets the user flag for the Token Action HUD Core module.
+  * `key`: The flag.
+* `i18n(toTranslate)`: A shorthand for Foundry VTT's `game.i18n.localize()` function.
+  * `toTranslate`: The value to translate.
+* `isModuleActive(moduleId)`: Returns a boolean for whther the module is active.
+  `moduleId`: The module id.
+* `getModuleTitle(moduleId)`: Returns the module's title.
+  * `moduleId`: The module id. 
+
 ## Logger
 
 ### Import Token Action HUD Core Classes Example
@@ -153,7 +197,7 @@ Add a subcategory to the action list under the given parent subcategory.
 Add a list of actions to the action list under the given subcategory.
 
 ### Parameters
-* actions: `{ id, name, encodedValue, cssClass, info1, info2, info3, selected }`
+* actions: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected }]`
   * **id:** The action id. Most commonly the item id.
   * **name:** The action name displayed on the button.
   * **encodedValue:** The value passed to the `RollHandler` when an action is clicked.
