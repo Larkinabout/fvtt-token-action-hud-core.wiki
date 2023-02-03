@@ -72,15 +72,41 @@ Hooks.once('ready', async () => {
 ```
 ## `requiredCoreModuleVersion`
 
-This is the required core module version in the format: `Major.Minor` or `Major.Minor.Path`, e.g., `1.1`. TAH Core's module version is in the format: `Major.Minor.Patch`, however patch releases should never include breaking changes, therefore `Major.Minor` should suffice and allow for easy updating of TAH Core patch released without requiring a corresponding TAH system module release.
+This is the required core module version in the format: `Major.Minor` or `Major.Minor.Path`, e.g., `1.1`. TAH Core's module version is in the format: `Major.Minor.Patch`, however patch releases should never include breaking changes, therefore `Major.Minor` should suffice and allow for easy updating of TAH Core patch releases without requiring a corresponding TAH system module release.
 
 # Token Action HUD Core Classes
 
 ## ActionHandler
+
+Builds the action list and saves the HUD's actions to the actor.
+
 ## ActionListExtender
+
+Extends the ActionHandler with the `extendActionList` method.
+
 ## CategoryManager
+
+Manages categories and subcategories and saves the HUD's categories and subcategories to the user.
+
 ## PreRollHandler
+
+Handles action events before passing to the TAH system module.
+
 ## RollHandler
+
+Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#doHandleActionEvent`.
+
+### Available Methods/Variables
+* `doRenderItem(actorId, tokenId, itemId)`: Renders the item's sheet.
+  * `actorId`: The actor's id.
+  * `tokenId`: The token's id.
+  * `itemId`: The item's id.
+* `isRenderItem()`: Returns a boolean for whether the item sheet can be rendered.
+* `rightClick`: Boolean. Whether the button was right-clicked.
+* `ctrl`: Boolean. Whether the CTRL key was pressed when the button was clicked.
+* `alt`: Boolean. Whether the ALT key was pressed when the button was clicked.
+* `shift`: Boolean. Whether the SHIFT key was pressed when the button was clicked.
+
 ## SystemManager
 ## Utils
 ## Logger
