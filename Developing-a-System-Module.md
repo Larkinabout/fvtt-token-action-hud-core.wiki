@@ -38,8 +38,8 @@ Example:
 2. TAH Core calls the TAH system module's `doHandleActionEvent` method and passes the `event` and `encodedValue` (e.g., `'item|JwV1vpBEqkarOZ8t|OdKi3mjCwQM7N8Iw|lbeVmFOH3ZzSRn7V'`).
 3. The TAH system module decodes `encodedValue` into its component parts using `encodedValue.split('|')`.
 4. The component parts are resolved using `if` and `switch` functions.
-5. The item object is retrieved from the actor objet.
-5  The item object's `use` method is called.
+5. The item object is retrieved from the actor object.
+6. The item object's `use` method is called.
 
 ## SystemManager
 
