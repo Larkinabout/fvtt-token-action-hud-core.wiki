@@ -78,9 +78,9 @@ This is the required core module version in the format: `Major.Minor` or `Major.
 
 ## ActionHandler
 
-### Available Methods
-
 Builds the action list and saves the HUD's actions to the actor.
+
+### Available Methods
 
 * `addSubcategoryToActionList(parentSubcategoryData, subcategoryData)`: Add a subcategory to the action list under the given parent subcategory.
   * `parentSubcategoryData`: `{ id, type }`
