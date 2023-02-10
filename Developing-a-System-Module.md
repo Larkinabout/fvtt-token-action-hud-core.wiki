@@ -55,7 +55,7 @@ Used by TAH Core to register the TAH system module's extended classes. This clas
 
 # _tokenActionHudSystemReady_ Hook
 
-The tokenActionHudSystemReady hook exists to pass the SystemManager class and the required core module version to TAH Core. TAH Core will wait for the hook to be called before it proceeds. This example code shows the expected format within the system module's `init.js` file:
+A call of the `tokenActionHudSystemReady` hook to pass its SystemManager class and its required core module version to TAH Core. This example code shows the expected format within the system module's `init.js` file:
 
 ```js
 import { SystemManager } from './system-manager.js'
@@ -72,7 +72,7 @@ Hooks.once('ready', async () => {
 ```
 ## `requiredCoreModuleVersion`
 
-This is the required core module version in the format: `Major.Minor` or `Major.Minor.Path`, e.g., `1.1`. TAH Core's module version is in the format: `Major.Minor.Patch`, however patch releases should never include breaking changes, therefore `Major.Minor` should suffice and allow for easy updating of TAH Core patch releases without requiring a corresponding TAH system module release.
+This is the required core module version in the format: `Major.Minor` or `Major.Minor.Patch`, e.g., `1.1`. TAH Core's module version is in the format: `Major.Minor.Patch`, however patch releases should never include breaking changes, therefore `Major.Minor` should suffice and allow for easy updating of TAH Core patch releases without requiring a corresponding TAH system module release.
 
 # Token Action HUD Core Classes
 
@@ -80,8 +80,10 @@ This is the required core module version in the format: `Major.Minor` or `Major.
 
 Builds the action list and saves the HUD's actions to the actor.
 
-### Available Methods
+### Available Properties
+- `delimiter`: String. Contains the default delimiter character for using in the action's `encodedValue`.
 
+### Available Methods
 * `addSubcategoryToActionList(parentSubcategoryData, subcategoryData)`: Add a subcategory to the action list under the given parent subcategory.
   * `parentSubcategoryData`: `{ id, type }`
     * `id`: The parent subcategory id, e.g., 'inventory'.
@@ -105,6 +107,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `name`: The action name displayed on the button.
     * `encodedValue`: The value passed to the `RollHandler` when an action is clicked.
     * `cssClass`: Optional. The CSS class applied to the button.
+    * `img`: Optional. The image displayed on the button. See `Utils#getImage`.
     * `info1, info2, info3`: `{ class, text, title }`
       * `class`: Optional. The CSS class applied to the DIV.
       * `text`: The text.
@@ -166,7 +169,7 @@ Provides common functions.
 * `getActor(actorId, tokenId)`: Returns the actor object either from the actor id or token id.
   * `actorId`: The actor id.
   * `tokenId`: The token id.
-* `getImage(entity, defaultImages = [])`: Return the image url from an entity (actor, token, item, etc.).
+* `getImage(entity, defaultImages = [])`: If the 'Display Icons' module setting is enabled, return the image url from an entity (actor, token, item, etc.).
   * `entity`: The entity object (actor, token, item, etc.).
   * `defaultImages`: A list of default images to not return if the entity uses one.
 * `getItem(actor, itemId)`: Return the item object from the actor.
@@ -213,16 +216,7 @@ Logs messages to the console
 
 ### Import Token Action HUD Core Classes Example
 ```js
-const coreModulePath = '../../token-action-hud-core/scripts/token-action-hud-core.min.js'
-const coreModule = await import(coreModulePath)
-export const CoreActionHandler = coreModule.ActionHandler
-export const CoreActionListExtender = coreModule.ActionListExtender
-export const CoreCategoryManager = coreModule.CategoryManager
-export const CorePreRollHandler = coreModule.PreRollHandler
-export const CoreRollHandler = coreModule.RollHandler
-export const CoreSystemManager = coreModule.SystemManager
-export const CoreUtils = coreModule.Utils
-export const Logger = coreModule.Logger
+import { ActionHandler, ActionListExtender, CategoryManager, RollHandler, SystemManager, Logger, Utils } from '../../token-action-hud-core/scripts/token-action-hud-core.min.js'
 ```
 # Variables
 
