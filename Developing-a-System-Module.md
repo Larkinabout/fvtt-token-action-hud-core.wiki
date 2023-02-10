@@ -8,9 +8,9 @@ TAH Core drives the Token Action HUD application. It provides base classes for T
 TAH system modules are responsible for building out the subcategories and actions related to the system. They also define the base layout of the HUD as well as the system-defined subcategories available to the user.
 
 A TAH system module will have the following at a minimum:
-* An ActionHandler class, which extends the CoreActionHandler class.
-* A RollHandler class, which extends the CoreRollHandler class.
-* A SystemManager class, which extends the CoreSystemManager class.
+* An ActionHandler class, which extends TAH Core's ActionHandler class.
+* A RollHandler class, which extend ls TAH Core's RollHandler class.
+* A SystemManager class, which extends TAH Core's SystemManager class.
 * A _tokenActionHudSystemReady_ hook to pass its SystemManager class and its required core module version to TAH Core.
 * A required core module version.
 * A config for importing base classes from TAH Core.
