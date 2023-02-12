@@ -9,7 +9,7 @@ TAH system modules are responsible for building out the subcategories and action
 
 A TAH system module will have the following at a minimum:
 * An ActionHandler class, which extends TAH Core's ActionHandler class.
-* A RollHandler class, which extend ls TAH Core's RollHandler class.
+* A RollHandler class, which extends TAH Core's RollHandler class.
 * A SystemManager class, which extends TAH Core's SystemManager class.
 * A _tokenActionHudSystemReady_ hook to pass its SystemManager class and its required core module version to TAH Core.
 * A required core module version.
@@ -55,7 +55,7 @@ Used by TAH Core to register the TAH system module's extended classes. This clas
 
 # _tokenActionHudSystemReady_ Hook
 
-A call of the `tokenActionHudSystemReady` hook to pass its SystemManager class and its required core module version to TAH Core. This example code shows the expected format within the system module's `init.js` file:
+A call of the `tokenActionHudSystemReady` hook to pass its SystemManager class and its required core module version to TAH Core. This example code shows the expected format:
 
 ```js
 import { SystemManager } from './system-manager.js'
@@ -107,7 +107,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `name`: The action name displayed on the button.
     * `encodedValue`: The value passed to the `RollHandler` when an action is clicked.
     * `cssClass`: Optional. The CSS class applied to the button.
-    * `img`: Optional. The image displayed on the button. See `Utils#getImage`.
+    * `img`: Optional. The image displayed on the button. See `Utils#getImage` for respecting TAH Core's 'Display Icons' module setting.
     * `info1, info2, info3`: `{ class, text, title }`
       * `class`: Optional. The CSS class applied to the DIV.
       * `text`: The text.
