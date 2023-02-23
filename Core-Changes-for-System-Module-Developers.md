@@ -3,7 +3,7 @@
 `actor` and `token` variables are now available in the core ActionHandler and RollHandler classes. `actorId` and `tokenId` no longer need to be included in the action's encodedValue, instead the system module's RollHandler can use `this.actor` and `this.token`, e.g., `CoreUtils.getItem(this.actor, actionId)`.
 
 ## ActionHandler#buildSystemActions
-The `buildSystemActions` method called by Token Action HUD Core will no longer pass the `character` parameter. `subcategoryIds` is still passed.
+The `buildSystemActions` method called by Token Action HUD Core no longer passes the `character` parameter. `subcategoryIds` is still passed. Instead, the `character` data can now be accessed from the core ActionHandler itself: `this.actor`, `this.token`, `this.characterName`.
 
 # Token Action HUD Core 1.2.0
 ## SystemManager#doRegisterDefaultFlags
