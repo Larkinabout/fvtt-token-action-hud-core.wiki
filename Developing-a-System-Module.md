@@ -107,6 +107,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `name`: The action name displayed on the button.
     * `encodedValue`: The value passed to the `RollHandler` when an action is clicked.
     * `cssClass`: Optional. The CSS class applied to the button.
+    * `icon`: Optional. The icon displayed on the button in HTML format, e.g., `<i class="fas fa-plus" title="Bonus"></i>`.
     * `img`: Optional. The image displayed on the button. See `Utils#getImage` for respecting TAH Core's 'Display Icons' module setting.
     * `info1, info2, info3`: `{ class, text, title }`
       * `class`: Optional. The CSS class applied to the DIV.
@@ -218,6 +219,22 @@ Logs messages to the console
 ```js
 import { ActionHandler, ActionListExtender, CategoryManager, RollHandler, SystemManager, Logger, Utils } from '../../token-action-hud-core/scripts/token-action-hud-core.min.js'
 ```
+# CSS Classes
+
+Token Action HUD Core's CSS stylesheets include classes for use within the action's `cssClass` or action info's `class` property.
+
+* `active`: Used alongside the `toggle` class to indicate that an action is active.
+* `tah-spotlight`: Color an action's info text. Good for spotlighting specific text when there are several on the action.
+* `toggle`: Indicate that an action is toggleable.
+
+# Hooks
+
+### forceUpdateTokenActionHud
+
+`Hooks.callAll('forceUpdateTokenActionHud')`
+
+Call this hook to trigger a Token Action HUD update. Most commonly used in TAH system modules in the RollHandler to update the HUD after handling an actino event.
+
 # Variables
 
 ### encodedValue
