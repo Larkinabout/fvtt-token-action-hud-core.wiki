@@ -5,6 +5,19 @@
 ## ActionHandler#buildSystemActions
 The `buildSystemActions` method called by Token Action HUD Core no longer passes the `character` parameter. `subcategoryIds` is still passed. Instead, the `character` data can now be accessed from the core ActionHandler itself: `this.actor`, `this.token`, `this.characterName`.
 
+## tokenActionHudCoreApiReady
+Token Action HUD Core now calls the `tokenActionHudCoreApiReady` hook, which passes the core module object. TAH Core classes can be extended by wrapping the extending classes with this hook and referencing the TAH Core class within the passed core module object, like so:
+
+```js
+export let ActionHandler = null
+
+Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
+    ActionHandler = class ActionHandler extends coreModule.api.ActionHandler {
+        // TAH SYSTEM MODULE CLASS CODE HERE
+    }
+})
+```
+
 # Token Action HUD Core 1.2.0
 ## SystemManager#doRegisterDefaultFlags
 The `SystemManager#doRegisterDefaultFlags` method now requires the object for default categories and subcategories to be returned. The `setFlag` is now handled by the core `registerDefaultFlags` method, which calls `doRegisterDefaultFlags`. Here's an example where `DEFAULTS` is the object of default categories and subcategories:
