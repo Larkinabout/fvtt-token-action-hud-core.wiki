@@ -6,7 +6,7 @@
 The `buildSystemActions` method called by Token Action HUD Core no longer passes the `character` parameter. `subcategoryIds` is still passed. Instead, the `character` data can now be accessed from the core ActionHandler itself: `this.actor`, `this.token`, `this.characterName`.
 
 ## RollHandler#doRenderItem
-The `doRenderItem` function now only requires an item's id, e.g., `this.doRenderItem(itemId)`.
+The `doRenderItem` function now only requires the actor object and item id, e.g., `this.doRenderItem(actor, itemId)`.
 
 ## tokenActionHudCoreApiReady
 Token Action HUD Core now calls the `tokenActionHudCoreApiReady` hook, which passes the core module object. TAH Core classes can be extended by wrapping the extending classes with this hook and referencing the TAH Core class within the passed core module object, like so:
