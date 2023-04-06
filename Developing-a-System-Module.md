@@ -145,9 +145,8 @@ Handles action events before passing to the TAH system module.
 Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#doHandleActionEvent`.
 
 ### Available Methods/Variables
-* `doRenderItem(actorId, tokenId, itemId)`: Renders the item's sheet.
-  * `actorId`: The actor's id.
-  * `tokenId`: The token's id.
+* `doRenderItem(actor, itemId)`: Renders the item's sheet.
+  * `actor`: The actor object.
   * `itemId`: The item's id.
 * `isRenderItem()`: Returns a boolean for whether the item sheet can be rendered.
 * `rightClick`: Boolean. Whether the button was right-clicked.
