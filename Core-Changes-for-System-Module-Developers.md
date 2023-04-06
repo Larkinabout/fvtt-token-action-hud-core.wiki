@@ -5,6 +5,9 @@
 ## ActionHandler#buildSystemActions
 The `buildSystemActions` method called by Token Action HUD Core no longer passes the `character` parameter. `subcategoryIds` is still passed. Instead, the `character` data can now be accessed from the core ActionHandler itself: `this.actor`, `this.token`, `this.characterName`.
 
+## listName Property
+Action objects can include a `listName` property to display a different name in the dialog lists, e.g., `{ id: 'gO2Dz4cALMnDMHQi', name: 'Hempen Rope (50 ft.)', listName: 'Item: Hempen Rope (50 ft.)' }`
+
 ## RollHandler#doRenderItem
 The `doRenderItem` function now only requires the actor object and item id, e.g., `this.doRenderItem(actor, itemId)`.
 
