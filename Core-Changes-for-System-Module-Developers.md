@@ -8,6 +8,9 @@ The `buildSystemActions` method called by Token Action HUD Core no longer passes
 ## RollHandler#doRenderItem
 The `doRenderItem` function now only requires the actor object and item id, e.g., `this.doRenderItem(actor, itemId)`.
 
+## Utils#getImage
+The `getImage` function now accepts an image URL in place of an entity object, e.g., `getImage('icons/sundries/survival/rope-wrapped-brown.webp')`
+
 ## tokenActionHudCoreApiReady
 Token Action HUD Core now calls the `tokenActionHudCoreApiReady` hook, which passes the core module object. TAH Core classes can be extended by wrapping the extending classes with this hook and referencing the TAH Core class within the passed core module object, like so:
 
