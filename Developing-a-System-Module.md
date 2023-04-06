@@ -224,6 +224,7 @@ import { ActionHandler, ActionListExtender, CategoryManager, RollHandler, System
 Token Action HUD Core's CSS stylesheets include classes for use within the action's `cssClass` or action info's `class` property.
 
 * `active`: Used alongside the `toggle` class to indicate that an action is active.
+* `disabled`: Indicate that an action is disabled.
 * `tah-spotlight`: Color an action's info text. Good for spotlighting specific text when there are several on the action.
 * `toggle`: Indicate that an action is toggleable.
 
