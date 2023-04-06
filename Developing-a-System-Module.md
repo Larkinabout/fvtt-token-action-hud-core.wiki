@@ -90,6 +90,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `type`: The parent subcategory type: 'system' or 'system-derived'.
   * `subcategoryData`: `{ id, type, advancedCategoryOptions, hasDerivedSubcategories, isSelected, info1, info2, info3, subtitleClass }`
     * `id`: The subcategory id, e.g., 'weapons'.
+    * `name`: The subcategory name as displayed on the HUD.
     * `type`: The subcategory type: 'system' or 'system-derived'.
     * `advancedCategoryOptions`: Optional. `{ characterCount, showTitle }`
       * `characterCount`: Optional. The number of characters to show for each action's name within the subcategory.
