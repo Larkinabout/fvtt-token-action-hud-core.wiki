@@ -80,8 +80,8 @@ This is the required core module version in the format: `Major.Minor` or `Major.
 
 Builds the action list and saves the HUD's actions to the actor.
 
-### Available Properties
-- `delimiter`: String. Contains the default delimiter character for using in the action's `encodedValue`.
+### Available Variables
+- `delimiter`: String. The default delimiter character for using in the action's `encodedValue`.
 
 ### Available Methods
 * `addSubcategoryToActionList(parentSubcategoryData, subcategoryData)`: Add a subcategory to the action list under the given parent subcategory.
@@ -145,6 +145,7 @@ Handles action events before passing to the TAH system module.
 Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#doHandleActionEvent`.
 
 ### Available Methods/Variables
+* `delimiter`: String. The default delimiter character for using in the action's `encodedValue`.
 * `doRenderItem(actor, itemId)`: Renders the item's sheet.
   * `actor`: The actor object.
   * `itemId`: The item's id.
