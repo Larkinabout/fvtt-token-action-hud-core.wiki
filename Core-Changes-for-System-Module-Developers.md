@@ -1,3 +1,7 @@
+# Token Action HUD Core 1.3.2
+## Update Existing Subcategories using `addSubcategoryToActionList`
+The `addSubcategoryToActionList` method can now be used to update existing subcategories by passing `true` as the third parameter, e.g., `addSubcategoryToActionList(parentSubcategoryData, subcategoryData, true)`.
+
 # Token Action HUD Core 1.3.0
 ## Actor and Token Variables
 `actor` and `token` variables are now available in the core ActionHandler and RollHandler classes. `actorId` and `tokenId` no longer need to be included in the action's encodedValue, instead the system module's RollHandler can use `this.actor` and `this.token`, e.g., `CoreUtils.getItem(this.actor, actionId)`.
