@@ -3,16 +3,13 @@
 References to 'categories' and 'subcategories' are replaced by 'groups'.
 
 ## Derived Groups
-Derived groups (as added by the system module) are now saved in the actor flag as opposed to the user flag. Existing data is migrated when the user first opens the world. No action should be required, however the update from TAH Core 1.3 to 1.4 should be thoroughly tested to check for issues with the migration.
+Derived groups (as added by the system module) are now saved in the actor flag as opposed to the user flag. Existing data is migrated when the user first opens the world. No action should be required, however the update from TAH Core 1.3 to 1.4 should be thoroughly tested to avoid unforeseen issues with the migration.
 
 ## hasDerivedSubcategories
 The `hasDerivedSubcategories` property is no longer required.
 
 ## CategoryManager
 The `CategoryManager` class has been removed and all of its previous methods merged into the `ActionHandler` class. Most methods have been renamed.
-
-## `tokenActionHudCoreHudUpdated` hook
-A `tokenActionHudCoreHudUpdated` hook has been added to allow TAH system modules to run code after the HUD has updated.
 
 ## ActionHandler#addGroup
 Replaces the `addSubcategoryToActionList` method. Note that the parameters have been swapped around.
@@ -40,6 +37,9 @@ Replaces `ActionHandler#sortItems`.
 
 ## Utils#sortItemsByName
 Replaces `ActionHandler.sortItemsByName`.
+
+## `tokenActionHudCoreHudUpdated` hook
+A `tokenActionHudCoreHudUpdated` hook has been added to allow TAH system modules to run code after the HUD has updated.
 
 ## `advancedCategoryOptions` Property
 The `advancedCategoryOptions` object within the group object has been renamed to `settings`.
