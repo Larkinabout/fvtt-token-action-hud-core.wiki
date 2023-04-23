@@ -1,3 +1,59 @@
+# Token Action HUD Core 1.4.0
+## Categories and Subcategories
+References to 'categories' and 'subcategories' are replaced by 'groups'.
+
+## Derived Groups
+Derived groups (as added by the system module) are now saved in the actor flag as opposed to the user flag. Existing data is migrated when the user first opens the world. No action should be required, however the update from TAH Core 1.3 to 1.4 should be thoroughly tested to check for issues with the migration.
+
+## hasDerivedSubcategories
+The `hasDerivedSubcategories` property is no longer required.
+
+## CategoryManager
+The `CategoryManager` class has been removed and all of its previous methods merged into the `ActionHandler` class. Most methods have been renamed.
+
+## `tokenActionHudCoreHudUpdated` hook
+A `tokenActionHudCoreHudUpdated` hook has been added to allow TAH system modules to run code after the HUD has updated.
+
+## ActionHandler#addGroup
+Replaces the `addSubcategoryToActionList` method. Note that the parameters have been swapped around.
+
+- `addGroup(groupData, parentGroupData, update)`
+
+## ActionHandler#addGroupInfo
+Replaces the `addSubcategoryInfo` method, but otherwise remains the same.
+
+- `addGroupInfo(groupData)`
+
+## ActionHander#removeGroup
+A `removeGroup` method has been added to the `ActionHandler` class to remove groups from the HUD based on `id` to remove all groups or `nestId` to remove a specific group.
+
+- `removeGroup(groupData)`
+  -  groupData: Object. `{ id, nestId }`
+
+## ActionHandler#addActions
+Replaces the `addActionsToActionList` method, but otherwise remains the same.
+
+- `addActions(actionsData, groupData)`
+
+## Utils#sortItems
+Replaces `ActionHandler#sortItems`.
+
+## Utils#sortItemsByName
+Replaces `ActionHandler.sortItemsByName`.
+
+## `advancedCategoryOptions` Property
+The `advancedCategoryOptions` object within the group object has been renamed to `settings`.
+
+## `group.settings.style`
+A new property `style` has been added to the `settings` object within the `group` object with a value of `list` or 'tab'. This property determines whether a group is displayed in the tab or list format.
+
+## Core CSS Style Classes
+The core CSS style is now added as a HTML class to the HUD's first DIV element. The classes are:
+
+*  tah-style-foundry-vtt
+*  tah-style-dorako-ui
+*  tah-style-pathfinder
+
 # Token Action HUD Core 1.3.2
 ## Update Existing Subcategories using `addSubcategoryToActionList`
 The `addSubcategoryToActionList` method can now be used to update existing subcategories by passing `true` as the third parameter, e.g., `addSubcategoryToActionList(parentSubcategoryData, subcategoryData, true)`.
