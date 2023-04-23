@@ -9,7 +9,7 @@ Derived groups (as added by the system module) are now saved in the actor flag a
 The `hasDerivedSubcategories` property is no longer required.
 
 ## CategoryManager
-The `CategoryManager` class has been removed and all of its previous methods merged into the `ActionHandler` class. Most methods have been renamed.
+The `CategoryManager` class has been removed and all of its methods dropped or merged into the `ActionHandler` class. Most methods have been renamed.
 
 ## ActionHandler#addGroup
 Replaces the `addSubcategoryToActionList` method. Note that the parameters have been swapped around.
@@ -26,6 +26,13 @@ A `removeGroup` method has been added to the `ActionHandler` class to remove gro
 
 - `removeGroup(groupData)`
   -  groupData: Object. `{ id, nestId }`
+
+## ActionHander#updateGroup
+An `updateGroup` method has been added to the `ActionHandler` class to update existing groups in the HUD.
+
+- `updateGroup(groupData, parentGroupData)`
+  -  groupData: Object. The group data.
+  -  parentGroupData: Object. Optional. The parent group data.
 
 ## ActionHandler#addActions
 Replaces the `addActionsToActionList` method, but otherwise remains the same.
