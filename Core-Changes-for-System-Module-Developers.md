@@ -5,6 +5,33 @@ References to 'categories' and 'subcategories' are replaced by 'groups'.
 ## Saved Data
 Actor and user data relating to the HUD is now saved into json files instead of the actor and user flags. Existing data is migrated when the user first opens the world. No action should be required, however the update from TAH Core 1.3 to 1.4 should be thoroughly tested to avoid unforeseen issues with the migration.
 
+## Defaults
+
+The `registerDefaultFlags` method now expects `{ layout: [...], groups: [...] }` to be returned, instead of `{ categories: [...], subcategories: [...] }`. Additionally, the `subcategories` property in the `layout` must be renamed to `groups`.
+
+```js
+DEFAULTS = {
+    layout: [
+        {
+            nestId: 'inventory',
+            id: 'inventory',
+            name: coreModule.api.Utils.i18n('DND5E.Inventory'),
+            groups: [
+                { ...groups.weapons, nestId: 'inventory_weapons' },
+                { ...groups.equipment, nestId: 'inventory_equipment' },
+                { ...groups.consumables, nestId: 'inventory_consumables' },
+                { ...groups.tools, nestId: 'inventory_tools' },
+                { ...groups.containers, nestId: 'inventory_containers' },
+                { ...groups.loot, nestId: 'inventory_loot' }
+            ]
+       },
+       { ... },
+       { ... },
+    ],
+    groups: [...]
+}
+```
+
 ## hasDerivedSubcategories
 The `hasDerivedSubcategories` property is no longer required.
 
