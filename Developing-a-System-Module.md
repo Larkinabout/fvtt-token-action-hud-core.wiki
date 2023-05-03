@@ -23,7 +23,7 @@ A TAH system module will have the following at a minimum:
 Extends TAH Core's ActionHandler class and builds system-defined actions for the HUD.
 
 ### Required Methods
-* `buildSystemActions(character, subcategoryIds)`: Called by TAH Core to initiate the build of system-defined actions by the TAH system module.
+* `buildSystemActions(groupIds)`: Called by TAH Core to initiate the build of system-defined actions by the TAH system module.
 
 ## RollHandler
 
@@ -48,9 +48,8 @@ Extends TAH Core's SystemManager class and used by TAH Core to register the TAH 
 
 ### Required Methods
 * `doGetActionHandler`: Initialise and return the system module's ActionHandler.
-* `doGetCategoryManager`: Intialise and return the system module's CategoryManager, or the CoreCategoryManager.
 * `doGetRollHandler`: Initialise and return the system module's RollHandler.
-* `doRegisterDefaultFlags`: Register the system module's default HUD layout and available subcategories.
+* `doRegisterDefaultFlags`: Register the system module's default HUD layout and groups.
 * `doRegisterSettings`: Register the system module's settings.
 * `getAvailableRollHandlers`: Return a list of available roll handlers.
 
@@ -102,26 +101,27 @@ Builds the action list and saves the HUD's actions to the actor.
 - `token`: Object. The token object.
 
 ### Available Methods
-* `addSubcategoryToActionList(parentSubcategoryData, subcategoryData, update = false)`: Add a subcategory to the action list under the given parent subcategory.
-  * `parentSubcategoryData`: `{ id, type }`
-    * `id`: The parent subcategory id, e.g., 'inventory'.
-    * `type`: The parent subcategory type: 'system' or 'system-derived'.
-  * `subcategoryData`: `{ id, type, advancedCategoryOptions, hasDerivedSubcategories, isSelected, info1, info2, info3, subtitleClass }`
-    * `id`: The subcategory id, e.g., 'weapons'.
-    * `name`: The subcategory name as displayed on the HUD.
-    * `type`: The subcategory type: 'system' or 'system-derived'.
-    * `advancedCategoryOptions`: Optional. `{ characterCount, showTitle }`
-      * `characterCount`: Optional. The number of characters to show for each action's name within the subcategory.
-      * `showTitle`: Optional. Whether to show the subcategory title on the HUD: true or false.
-    * `hasDerivedSubcategories`: Optional. Whether the subcategory has derived subcategories of its own: true or false.
-    * `isSelected`: Optional. Whether the subcategory is selected on the HUD: true or false.
+* `addGroup(groupData, parentGroupData, update = false)`: Add a group to the HUD under the given parent group.
+  * `subcategoryData`: `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
+    * `id`: The group id, e.g., 'weapons'.
+    * `name`: The group name as displayed on the HUD.
+    * `type`: The group type: 'system' or 'system-derived'.
+    * `settings`: Optional. `{ characterCount, collapse, showTitle , style }`
+      * `characterCount`: Optional. The number of characters to show for each action's name within the group.
+      * `collapse`: Optional. Whether to collapse the group on the HUD: `true` or `false`.
+      * `showTitle`: Optional. Whether to show the group's title on the HUD: `true` or `false`.
+      * `style`: Optional. The group style: `list` or `tab`.
+    * `isSelected`: Optional. Whether the group is shown on the HUD: `true` or `false`.
     * `info1, info2, info3`: Optional. `{ class, text, title }`
       * `class`: Optional. The CSS class applied to the DIV.
       * `text`: The text.
       * `title`: Optional. The title applied to the DIV.
     * `subtitleClass`: The CSS class applied to the DIV. 
-  * `update`: Whether to update existing subcategories. Default is `false`.
-* `addActionsToActionList(actions, subcategoryData)`: Add a list of actions to the action list under the given subcategory.
+  * `parentGroup`: `{ id, type }`
+    * `id`: The parent group's id, e.g., 'inventory'.
+    * `type`: The parent group's type: 'system' or 'system-derived'.
+  * `update`: Whether to update existing groups. Default is `false`.
+* `addActions(actionsData, groupData)`: Add a list of actions to the HUD under the given group.
   * `actions = [{ id, name, encodedValue, cssClass, info1, info2, info3, selected }]`: The list of actions.
     * `id`: The action id. Most commonly the item id.
     * `name`: The action name displayed on the button.
@@ -133,16 +133,16 @@ Builds the action list and saves the HUD's actions to the actor.
       * `class`: Optional. The CSS class applied to the DIV.
       * `text`: The text.
       * `title`: Optional. The title applied to the DIV.
-    * `selected`: Optional. Whether the action is selected in the HUD: true or false.
-  * `subcategoryData = { id, type }`: The subcategory data.
-    * `id`: The subcategory id.
-    * `type`: The subcatgegory type.
-* `addSubcategoryInfo(subcategoryData)`: Add subcategory info to an existing subcategory.
-  * `subcategoryData = { id, type, info }`: The subcategory data.
-    * `id`: The subcategory id.
-    * `type`: The subcategory type.
-    * `info = { info1, info2, info3 }`: The subcategory info object.
-      * `info1|info2|info3 = { class, text, title }`: The subcategory info.
+    * `selected`: Optional. Whether the action is selected in the HUD: `true` or `false`.
+  * `groupData = { id, type }`: The group data.
+    * `id`: The group id.
+    * `type`: The group type.
+* `addGroupInfo(groupData)`: Add group info to an existing group.
+  * `groupData = { id, type, info }`: The group data.
+    * `id`: The group id.
+    * `type`: The group type.
+    * `info = { info1, info2, info3 }`: The group info object.
+      * `info1|info2|info3 = { class, text, title }`: The group info.
         * `class`: The CSS class.
         * `text`: The text.
         * `title`: The tooltip.
@@ -150,10 +150,6 @@ Builds the action list and saves the HUD's actions to the actor.
 ## ActionListExtender
 
 Extends the ActionHandler with the `extendActionList` method.
-
-## CategoryManager
-
-Manages categories and subcategories and saves the HUD's categories and subcategories to the user.
 
 ## PreRollHandler
 
@@ -258,12 +254,3 @@ Call this hook to trigger a Token Action HUD update. Most commonly used in TAH s
 
 ### encodedValue
 A pipe-separated list of identifiers built by the `ActionHandler` and resolved by the `RollHandler`. Most commonly, `encodedValue` will include an action type to identify how to handle the action and id to identify the source object. For example, an `encodedValue` of `'item|lbeVmFOH3ZzSRn7V'` identifies the action as an item use (`item`) and the item object `lbeVmFOH3ZzSRn7V`. The `encodedValue` is stored as a string within the HTML button value. All handling is done on the system module side.
-
-# Terms
-
-This is a list of terms used when developing Token Action HUD.
-
-* **Action List:** The data object used to build the HUD.
-* **Category/categories:** The first row of buttons always visible on the HUD.
-* **Derived Subcategories:** Subcategories that are nested within another Subcategory and are derived within the ActionHandler.
-* **Subcategory/subcategories:** The action groups visible when a Category is hovered/clicked.
