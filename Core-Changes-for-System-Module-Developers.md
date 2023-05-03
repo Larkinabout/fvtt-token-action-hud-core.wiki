@@ -2,8 +2,8 @@
 ## Categories and Subcategories
 References to 'categories' and 'subcategories' are replaced by 'groups'.
 
-## Derived Groups
-Derived groups (as added by the system module) are now saved in the actor flag as opposed to the user flag. Existing data is migrated when the user first opens the world. No action should be required, however the update from TAH Core 1.3 to 1.4 should be thoroughly tested to avoid unforeseen issues with the migration.
+## Saved Data
+Actor and user data relating to the HUD is now saved into json files instead of the actor and user flags. Existing data is migrated when the user first opens the world. No action should be required, however the update from TAH Core 1.3 to 1.4 should be thoroughly tested to avoid unforeseen issues with the migration.
 
 ## hasDerivedSubcategories
 The `hasDerivedSubcategories` property is no longer required.
@@ -57,9 +57,11 @@ A new property `style` has been added to the `settings` object within the `group
 ## Core CSS Style Classes
 The core CSS style is now added as a HTML class to the HUD's first DIV element. The classes are:
 
-*  tah-style-foundry-vtt
-*  tah-style-dorako-ui
-*  tah-style-pathfinder
+* tah-style-custom
+* tah-style-dorako-ui
+* tah-style-foundry-vtt
+* tah-style-high-contrast
+* tah-style-pathfinder
 
 # Token Action HUD Core 1.3.2
 ## Update Existing Subcategories using `addSubcategoryToActionList`
