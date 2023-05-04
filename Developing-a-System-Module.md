@@ -102,7 +102,7 @@ Builds the action list and saves the HUD's actions to the actor.
 
 ### Available Methods
 * `addGroup(groupData, parentGroupData, update = false)`: Add a group to the HUD under the given parent group.
-  * `subcategoryData`: `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
+  * `groupData`: `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
     * `id`: The group id, e.g., 'weapons'.
     * `name`: The group name as displayed on the HUD.
     * `type`: The group type: 'system' or 'system-derived'.
@@ -117,12 +117,38 @@ Builds the action list and saves the HUD's actions to the actor.
       * `text`: The text.
       * `title`: Optional. The title applied to the DIV.
     * `subtitleClass`: The CSS class applied to the DIV. 
-  * `parentGroup`: `{ id, type }`
-    * `id`: The parent group's id, e.g., 'inventory'.
-    * `type`: The parent group's type: 'system' or 'system-derived'.
+  * `parentGroupData`: `{ id, type }`
+    * `id`: The parent group id, e.g., 'inventory'.
+    * `type`: The parent group type: 'system' or 'system-derived'.
   * `update`: Whether to update existing groups. Default is `false`.
+
+* `updateGroup(groupData, parentGroupData = null)`: Update existing groups or a group under the given parent group.
+  * `groupData`: `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
+    * `id`: The group id, e.g., 'weapons'.
+    * `name`: The group name as displayed on the HUD.
+    * `type`: The group type: 'system' or 'system-derived'.
+    * `settings`: Optional. `{ characterCount, collapse, showTitle , style }`
+      * `characterCount`: Optional. The number of characters to show for each action's name within the group.
+      * `collapse`: Optional. Whether to collapse the group on the HUD: `true` or `false`.
+      * `showTitle`: Optional. Whether to show the group's title on the HUD: `true` or `false`.
+      * `style`: Optional. The group style: `list` or `tab`.
+    * `isSelected`: Optional. Whether the group is shown on the HUD: `true` or `false`.
+    * `info1, info2, info3`: Optional. `{ class, text, title }`
+      * `class`: Optional. The CSS class applied to the DIV.
+      * `text`: The text.
+      * `title`: Optional. The title applied to the DIV.
+    * `subtitleClass`: The CSS class applied to the DIV. 
+  * `parentGroupData`: `{ id, type }` Optional.
+    * `id`: The parent group id, e.g., 'inventory'.
+    * `type`: The parent group type: 'system' or 'system-derived'.
+
+* `removeGroup(groupData)`: Remove a group from the HUD.
+  * `groupData`: `{id, nestId}`
+    * `id`: Use to remove all groups with the matching id.
+    * `nestId`: Optional. Use to remove a specific group.
+
 * `addActions(actionsData, groupData)`: Add a list of actions to the HUD under the given group.
-  * `actions = [{ id, name, encodedValue, cssClass, info1, info2, info3, selected }]`: The list of actions.
+  * `actionsData`: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected }, {...}]`
     * `id`: The action id. Most commonly the item id.
     * `name`: The action name displayed on the button.
     * `encodedValue`: The value passed to the `RollHandler` when an action is clicked.
@@ -134,9 +160,10 @@ Builds the action list and saves the HUD's actions to the actor.
       * `text`: The text.
       * `title`: Optional. The title applied to the DIV.
     * `selected`: Optional. Whether the action is selected in the HUD: `true` or `false`.
-  * `groupData = { id, type }`: The group data.
+  * `groupData`: `{ id, type }`: The group data.
     * `id`: The group id.
     * `type`: The group type.
+
 * `addGroupInfo(groupData)`: Add group info to an existing group.
   * `groupData = { id, type, info }`: The group data.
     * `id`: The group id.
@@ -194,6 +221,10 @@ Provides common functions.
 * `getItem(actor, itemId)`: Return the item object from the actor.
   * `actor`: The actor object.
   * `itemId`: The item id.
+* `sortItems(items)`: Sort items by the sort property.
+  * `items`: The items collection.
+* `sortItemsByName(items)`: Sort items by the name property.
+  * `items`: The items collection.
 * `getToken(tokenId)`: Return the token object.
   * `tokenId`: The token id.
 * `getControlledTokens()`: Returns a list of controlled token objects.
