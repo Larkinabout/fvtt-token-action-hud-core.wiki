@@ -54,7 +54,23 @@ Extends TAH Core's SystemManager class and used by TAH Core to register the TAH 
 * `getAvailableRollHandlers`: Return a list of available roll handlers.
 
 ### `doRegisterDefaultFlags`
-The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD. This example code shows the expected format:
+The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD.
+
+* `defaults`: `{ layout, groups }` Default HUD layout and groups
+  * `layout`: `{ id, name, nestid, type, groups }`
+    * `id`:
+    * `name`:
+    * `nestId`:
+    * `type`:
+    * `groups`: `[group, ..., ...]`
+      * `group`: `{ id, name, type }`
+        * `id`: The group id
+        * `name`: The group name displayed on the HUD
+        * `nestId`: The nest id.
+        * `type`: The group type: `system` or `system-derived`.
+  * `groups`: Array. List of groups
+    
+This example code shows the expected format:
 
 ```js
 {
@@ -62,21 +78,21 @@ The `doRegisterDefaultFlags` method requires the TAH system module to return an 
         {
             nestId: 'inventory',
             id: 'inventory',
-            name: coreModule.api.Utils.i18n('DND5E.Inventory'),
+            name: 'Inventory',
             groups: [
-                { id: 'weapons', name: 'ITEM.TypeWeaponPl', nestId: 'inventory_weapons', type: 'system' },
-                { id: 'equipment', name: 'ITEM.TypeEquipmentPl', nestId: 'inventory_equipment', type: 'system' },
-                { id: 'consumables', name: 'ITEM.TypeConsumablePl', nestId: 'inventory_consumables', type: 'system' }
+                { id: 'weapons', name: 'Weapons', nestId: 'inventory_weapons', type: 'system' },
+                { id: 'equipment', name: 'Equipment', nestId: 'inventory_equipment', type: 'system' },
+                { id: 'consumables', name: 'Consumables', nestId: 'inventory_consumables', type: 'system' }
             ]
         },
         { ... }
     ],
     groups: [
-        { id: 'abilities', name: 'tokenActionHud.dnd5e.abilities', type: 'system' },
-        { id: 'checks', name: 'tokenActionHud.dnd5e.checks', type: 'system' },
-        { id: 'consumables', name: 'ITEM.TypeConsumablePl', type: 'system' }
-        { id: 'equipment', name: 'ITEM.TypeEquipmentPl', type: 'system' },
-        { id: 'weapons', name: 'ITEM.TypeWeaponPl', type: 'system' },
+        { id: 'abilities', name: 'Abilities', type: 'system' },
+        { id: 'checks', name: 'Checks', type: 'system' },
+        { id: 'consumables', name: 'Consumables', type: 'system' }
+        { id: 'equipment', name: 'Equipment', type: 'system' },
+        { id: 'weapons', name: 'Weapons', type: 'system' },
         { ... }
     ]
 }
