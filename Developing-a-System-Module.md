@@ -53,6 +53,35 @@ Extends TAH Core's SystemManager class and used by TAH Core to register the TAH 
 * `doRegisterSettings`: Register the system module's settings.
 * `getAvailableRollHandlers`: Return a list of available roll handlers.
 
+### `doRegisterDefaultFlags`
+The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD. This example code shows the expected format:
+
+```js
+{
+    layout: [
+        {
+            nestId: 'inventory',
+            id: 'inventory',
+            name: coreModule.api.Utils.i18n('DND5E.Inventory'),
+            groups: [
+                { id: 'weapons', name: 'ITEM.TypeWeaponPl', nestId: 'inventory_weapons', type: 'system' },
+                { id: 'equipment', name: 'ITEM.TypeEquipmentPl', nestId: 'inventory_equipment', type: 'system' },
+                { id: 'consumables', name: 'ITEM.TypeConsumablePl', nestId: 'inventory_consumables', type: 'system' }
+            ]
+        },
+        { ... }
+    ],
+    groups: [
+        { id: 'abilities', name: 'tokenActionHud.dnd5e.abilities', type: 'system' },
+        { id: 'checks', name: 'tokenActionHud.dnd5e.checks', type: 'system' },
+        { id: 'consumables', name: 'ITEM.TypeConsumablePl', type: 'system' }
+        { id: 'equipment', name: 'ITEM.TypeEquipmentPl', type: 'system' },
+        { id: 'weapons', name: 'ITEM.TypeWeaponPl', type: 'system' },
+        { ... }
+    ]
+}
+```
+
 # _tokenActionHudCoreApiReady_ hook
 To extend TAH Core's classes, the TAH system module classes must be wrapped in a callback handler for TAH Core's _tokenActionHudCoreApiReady_ hook. The hook passes TAH Core's module api enabling the TAH system module to access TAH Core's classes and utils. This example code shows the expected format:
 
@@ -285,3 +314,6 @@ Call this hook to trigger a Token Action HUD update. Most commonly used in TAH s
 
 ### encodedValue
 A pipe-separated list of identifiers built by the `ActionHandler` and resolved by the `RollHandler`. Most commonly, `encodedValue` will include an action type to identify how to handle the action and id to identify the source object. For example, an `encodedValue` of `'item|lbeVmFOH3ZzSRn7V'` identifies the action as an item use (`item`) and the item object `lbeVmFOH3ZzSRn7V`. The `encodedValue` is stored as a string within the HTML button value. All handling is done on the system module side.
+
+### nestId
+This is a string list of nested group ids delimited by an underscore (`_`), e.g., `inventory_weapons_ranged`. The nestId is generated when a user adds a group and is also required in the TAH system module's default layout.
