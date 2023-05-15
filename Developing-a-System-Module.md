@@ -337,4 +337,4 @@ Call this hook to trigger a Token Action HUD update. Most commonly used in TAH s
 A pipe-separated list of identifiers built by the `ActionHandler` and resolved by the `RollHandler`. Most commonly, `encodedValue` will include an action type to identify how to handle the action and id to identify the source object. For example, an `encodedValue` of `'item|lbeVmFOH3ZzSRn7V'` identifies the action as an item use (`item`) and the item object `lbeVmFOH3ZzSRn7V`. The `encodedValue` is stored as a string within the HTML button value. All handling is done on the system module side.
 
 ### nestId
-This is a string list of nested group ids delimited by an underscore (`_`), e.g., `inventory_weapons_ranged`. The nestId is generated when a user adds a group and is also required in the TAH system module's default layout.
+This is a string list of group ids delimited by an underscore (`_`), e.g., `inventory_weapons_ranged`. The nestId is generated when a user adds a group and is also required in the TAH system module's default layout.
