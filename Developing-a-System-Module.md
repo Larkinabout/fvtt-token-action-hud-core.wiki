@@ -54,21 +54,26 @@ Extends TAH Core's SystemManager class and used by TAH Core to register the TAH 
 * `getAvailableRollHandlers`: Return a list of available roll handlers.
 
 ### `doRegisterDefaultFlags`
-The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD.
+The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD via the dialogs. See [nestId](https://github.com/Larkinabout/fvtt-token-action-hud-core/wiki/Developing-a-System-Module#nestid) for requirements of the 
 
 * `defaults`: `{ layout, groups }` Default HUD layout and groups
-  * `layout`: `{ id, name, nestid, type, groups }`
-    * `id`:
-    * `name`:
-    * `nestId`:
-    * `type`:
-    * `groups`: `[group, ..., ...]`
-      * `group`: `{ id, name, type }`
-        * `id`: The group id
-        * `name`: The group name displayed on the HUD
-        * `nestId`: The nest id.
-        * `type`: The group type: `system` or `system-derived`.
-  * `groups`: Array. List of groups
+  * `layout`: `[group, group, ...]`
+    * `group`: `{ id, name, nestid, type, groups }`
+      * `id`:
+      * `name`:
+      * `nestId`: The nest id. See [nestId](https://github.com/Larkinabout/fvtt-token-action-hud-core/wiki/Developing-a-System-Module#nestid).
+      * `type`: The group type: `system` or `system-derived`
+      * `groups`: `[group, ..., ...]`
+        * `group`: `{ id, name, nestId, type, groups }`
+          * `id`: The group id
+          * `name`: The group name displayed on the HUD
+          * `nestId`: The nest id. See [nestId](https://github.com/Larkinabout/fvtt-token-action-hud-core/wiki/Developing-a-System-Module#nestid).
+          * `type`: The group type: `system` or `system-derived`.
+  * `groups`: `[group, group, ...]`
+    * `group`: `{ id, name, system }`
+      * `id`: The group id.
+      * `name`: The group name displayed on the HUD.
+      * `type`: The group type: `system` or `system-derived`.
     
 This example code shows the expected format:
 
