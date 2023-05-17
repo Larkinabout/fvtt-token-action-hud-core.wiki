@@ -329,7 +329,7 @@ Token Action HUD Core's CSS stylesheets include classes for use within the actio
 
 `Hooks.callAll('forceUpdateTokenActionHud')`
 
-Call this hook to trigger a Token Action HUD update. Most commonly used in TAH system modules in the RollHandler class to update the HUD after handling an actino event.
+Call this hook to trigger a Token Action HUD update. Most commonly used in TAH system modules in the RollHandler class to update the HUD after handling an action event.
 
 # Variables
 
