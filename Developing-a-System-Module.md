@@ -54,7 +54,7 @@ Extends TAH Core's SystemManager class and used by TAH Core to register the TAH 
 * `getAvailableRollHandlers`: Return a list of available roll handlers.
 
 ### `doRegisterDefaultFlags`
-The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD via the dialogs. See [nestId](https://github.com/Larkinabout/fvtt-token-action-hud-core/wiki/Developing-a-System-Module#nestid) for requirements of the 
+The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD via the dialogs.
 
 * `defaults`: `{ layout, groups }` Default HUD layout and groups
   * `layout`: `[group, group, ...]`
