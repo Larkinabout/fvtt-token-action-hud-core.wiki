@@ -1,28 +1,40 @@
-# Unlock/Lock the HUD
+# HUD
+
+## Unlock/Lock the HUD
 ![token-action-hud-core-unlock-lock-hud](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/32d6c98f-674c-48c1-bd5a-21fb863b229d)
 
-# Collapse/Expand the HUD
+## Collapse/Expand the HUD
 ![token-action-hud-core-collapse-expand-hud](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/45c51902-895d-4e16-845e-1bb095cfa7ef)
 
-# Add a Group
+# Groups
+
+## Add a Group
 ![token-action-hud-core-add-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/c78f7721-e408-4fe1-9656-c4a2af81e553)
 
-# Remove a Group
+## Remove a Group
 ![token-action-hud-core-remove-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/3981cbe9-615c-4fcd-8423-0f76940932da)
 
-# Move a Group
+## Move a Group
 ![token-action-hud-core-move-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/23380c95-cbc3-45f3-bc7c-e6a7f5f349e2)
 
-# Collapse/Expand a Group
+## Collapse/Expand a Group
 ![token-action-hud-core-collapse-expand-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/7a20674e-e2ea-485e-a701-1908b74d01bb)
 
-# Add an Action
+## Add Image to Group
+![token-action-hud-core-add-image-to-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/9f5767ee-6618-4c89-809d-37088b34b618)
+
+## Hide Title from Group
+![token-action-hud-core-hide-group-title](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/795bf02f-73a4-44db-98c1-9a53c70a6155)
+
+# Actions
+
+## Add an Action
 ![token-action-hud-core-add-action](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/18623e8f-7255-42d8-b1be-739514721d26)
 
-# Remove an Action
+## Remove an Action
 ![token-action-hud-core-remove-action](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/2dabf2e9-d201-4874-a8ef-3a24b3fd9972)
 
-# Sort Actions Alphabetically
+## Sort Actions Alphabetically
 ![token-action-hud-core-sort-actions](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/490116c3-6e9f-4b62-9358-21a7ec235c2d)
 
 # Module Settings
