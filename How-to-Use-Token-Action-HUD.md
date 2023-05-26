@@ -20,6 +20,7 @@
 ![token-action-hud-core-add-action](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/18623e8f-7255-42d8-b1be-739514721d26)
 
 # Remove an Action
+![token-action-hud-core-remove-action](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/2dabf2e9-d201-4874-a8ef-3a24b3fd9972)
 
 # Sort Actions Alphabetically
 
