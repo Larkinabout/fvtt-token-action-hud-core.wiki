@@ -23,6 +23,7 @@
 ![token-action-hud-core-remove-action](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/2dabf2e9-d201-4874-a8ef-3a24b3fd9972)
 
 # Sort Actions Alphabetically
+![token-action-hud-core-sort-actions](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/490116c3-6e9f-4b62-9358-21a7ec235c2d)
 
 # Module Settings
 
