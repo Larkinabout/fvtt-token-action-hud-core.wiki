@@ -7,7 +7,7 @@ Actor and user data relating to the HUD is now saved into json files instead of 
 
 ## Defaults
 
-The `registerDefaultFlags` method now expects `{ layout: [...], groups: [...] }` to be returned, instead of `{ categories: [...], subcategories: [...] }`. Additionally, the `subcategories` property in the `layout` must be renamed to `groups`.
+The `doRegisterDefaultFlags` method now expects `{ layout: [...], groups: [...] }` to be returned, instead of `{ categories: [...], subcategories: [...] }`. Additionally, the `subcategories` property in the `layout` must be renamed to `groups`.
 
 ```js
 DEFAULTS = {
