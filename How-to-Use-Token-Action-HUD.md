@@ -17,8 +17,11 @@
 ![token-action-hud-core-collapse-expand-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/7a20674e-e2ea-485e-a701-1908b74d01bb)
 
 # Add an Action
+![token-action-hud-core-add-action](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/18623e8f-7255-42d8-b1be-739514721d26)
 
 # Remove an Action
+
+# Sort Actions Alphabetically
 
 # Module Settings
 
