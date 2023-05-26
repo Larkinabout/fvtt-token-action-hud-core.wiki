@@ -13,7 +13,8 @@
 # Move a Group
 ![token-action-hud-core-move-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/23380c95-cbc3-45f3-bc7c-e6a7f5f349e2)
 
-# Minimize/Expand a Group
+# Collapse/Expand a Group
+![token-action-hud-core-collapse-expand-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/7a20674e-e2ea-485e-a701-1908b74d01bb)
 
 # Add an Action
 
