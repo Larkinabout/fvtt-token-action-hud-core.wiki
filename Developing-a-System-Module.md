@@ -85,9 +85,9 @@ This example code shows the expected format:
             id: 'inventory',
             name: 'Inventory',
             groups: [
-                { id: 'weapons', name: 'Weapons', nestId: 'inventory_weapons', type: 'system' },
-                { id: 'equipment', name: 'Equipment', nestId: 'inventory_equipment', type: 'system' },
-                { id: 'consumables', name: 'Consumables', nestId: 'inventory_consumables', type: 'system' }
+                { nestId: 'inventory_weapons', id: 'weapons', name: 'Weapons', type: 'system' },
+                { nestId: 'inventory_equipment', id: 'equipment', name: 'Equipment', type: 'system' },
+                { nestId: 'inventory_consumables', id: 'consumables', name: 'Consumables', type: 'system' }
             ]
         },
         { ... }
@@ -104,7 +104,7 @@ This example code shows the expected format:
 ```
 
 # _tokenActionHudCoreApiReady_ hook
-To extend TAH Core's classes, the TAH system module classes must be wrapped in a callback handler for TAH Core's _tokenActionHudCoreApiReady_ hook. The hook passes TAH Core's module api enabling the TAH system module to access TAH Core's classes and utils. This example code shows the expected format:
+To extend TAH Core's classes, the TAH system module classes must be wrapped in a callback handler for TAH Core's _tokenActionHudCoreApiReady_ hook. The hook passes TAH Core's module API enabling the TAH system module to access TAH Core's classes and utils. This example code shows the expected format:
 
 ```js
 export let SystemManager = null
@@ -322,6 +322,15 @@ Token Action HUD Core's CSS stylesheets include classes for use within the actio
 * `disabled`: Indicate that an action is disabled.
 * `tah-spotlight`: Color an action's info text. Good for spotlighting specific text when there are several on the action.
 * `toggle`: Indicate that an action is toggleable.
+
+## CSS Style Classes
+Token Action HUD Core has a number of built in styles/themes available for the user to choose from. For TAH System modules to modify CSS dependent on the core style, the chosen style is added as a HTML class to the HUD's first DIV element. The classes are:
+
+* tah-style-custom
+* tah-style-dorako-ui
+* tah-style-foundry-vtt
+* tah-style-high-contrast
+* tah-style-pathfinder
 
 # Hooks
 
