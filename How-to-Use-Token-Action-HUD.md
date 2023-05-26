@@ -49,18 +49,28 @@ When ticked, the HUD will show the user's assigned character. This is often used
 When ticked, the character's name will be displayed above the HUD. This setting is disabled when the HUD expands upwards.
 
 ## Display Icons
+When ticked, icons will be displayed on the actions.
 
 ## Click to Open Categories
+When ticked, the HUD groups open and close when clicked rather than hovered.
 
 ## Open Item Sheet on Right-Click
+When ticked, an item's sheet is opened when the action is right-clicked.
 
 ## Show Item Macros
+Only applicable when the 'Item Macro' is installed. The options determine whether item macros are added to the HUD or replace the original action. The options are:
+- **Show original item and item macro**: When selected, the item's original action and the item's macro are added as separate actions. Item macro actions are denoted by an 'M'.
+- **Show item macro only**: The item's original action is replaced by the item macro.
+- **Show original item only**: Item macros are not added to the HUD.
 
 ## Mark Active Actions with Asterisk
+When ticked, toggleable actions will be marked with an asterisk (*) when they are active.
 
 ## Debug
+When ticked, debug messages will be logged in the browser console. This setting should be switched off during normal play.
 
 ## Reset HUD
+When ticked and 'Save Changes' is clicked, the HUD will reset to the default layout. This setting will untick itself once the HUD is reset.
 
 
 
