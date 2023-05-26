@@ -79,7 +79,7 @@ A `tokenActionHudCoreHudUpdated` hook has been added to allow TAH system modules
 The `advancedCategoryOptions` object within the group object has been renamed to `settings`.
 
 ## `group.settings.style`
-A new property `style` has been added to the `settings` object within the `group` object with a value of `list` or 'tab'. This property determines whether a group is displayed in the tab or list format.
+A new property `style` has been added to the `settings` object within the `group` object with a value of `list` or `tab`. This property determines whether a group is displayed in the tab or list format.
 
 ## Core CSS Style Classes
 The core CSS style is now added as a HTML class to the HUD's first DIV element. The classes are:
