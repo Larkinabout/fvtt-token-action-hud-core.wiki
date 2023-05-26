@@ -1,8 +1,17 @@
 # Unlock/Lock the HUD
+![token-action-hud-core-unlock-lock-hud](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/32d6c98f-674c-48c1-bd5a-21fb863b229d)
+
+# Collapse/Expand the HUD
+![token-action-hud-core-collapse-expand-hud](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/45c51902-895d-4e16-845e-1bb095cfa7ef)
 
 # Add a Group
+![token-action-hud-core-add-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/c78f7721-e408-4fe1-9656-c4a2af81e553)
 
 # Remove a Group
+![token-action-hud-core-remove-group](https://github.com/Larkinabout/fvtt-token-action-hud-core/assets/105953297/3981cbe9-615c-4fcd-8423-0f76940932da)
+
+# Move a Group
+
 
 # Minimize/Expand a Group
 
