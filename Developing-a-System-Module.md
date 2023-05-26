@@ -323,7 +323,7 @@ Token Action HUD Core's CSS stylesheets include classes for use within the actio
 * `tah-spotlight`: Color an action's info text. Good for spotlighting specific text when there are several on the action.
 * `toggle`: Indicate that an action is toggleable.
 
-## CSS Style Classes
+## Styles
 Token Action HUD Core has a number of built in styles/themes available for the user to choose from. For TAH System modules to modify CSS dependent on the core style, the chosen style is added as a HTML class to the HUD's first DIV element. The classes are:
 
 * tah-style-custom
