@@ -182,6 +182,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `settings`: Optional. Object. `{ characterCount, collapse, showTitle , style }`
       * `characterCount`: Optional. Number. The number of characters to show for each action's name within the group.
       * `collapse`: Optional. Boolean. Whether to collapse the group on the HUD: `true` or `false`.
+      * `image`: Optional. String. The image displayed on the tab group button or next to the list group.
       * `showTitle`: Optional. Boolean. Whether to show the group's title on the HUD: `true` or `false`.
       * `style`: Optional. String. The group style: `list` or `tab`.
     * `isSelected`: Optional. Boolean. Whether the group is shown on the HUD: `true` or `false`.
@@ -189,42 +190,44 @@ Builds the action list and saves the HUD's actions to the actor.
       * `class`: Optional. String. The CSS class applied to the DIV.
       * `text`: String. The text.
       * `title`: Optional. String. The title applied to the DIV.
-    * `subtitleClass`: Optional. String. The CSS class applied to the DIV. 
+    * `subtitleClass`: Optional. String. The CSS class applied to the DIV.
+    * `tooltip`: Optional. String. The tooltip HTML.
   * `parentGroupData`: Optional. Object. `{ id, type }` 
     * `id`: String. The parent group id, e.g., 'inventory'.
     * `type`: String. The parent group type: 'system' or 'system-derived'.
 
 * `removeGroup(groupData)`: Remove a group from the HUD.
   * `groupData`: `{id, nestId}`
-    * `id`: Use to remove all groups with the matching id.
-    * `nestId`: Optional. Use to remove a specific group.
+    * `id`: String. Use to remove all groups with the matching id.
+    * `nestId`: Optional. String. Use to remove a specific group.
 
 * `addActions(actionsData, groupData)`: Add a list of actions to the HUD under the given group.
   * `actionsData`: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected }, {...}]`
-    * `id`: The action id. Most commonly the item id.
-    * `name`: The action name displayed on the button.
-    * `encodedValue`: The value passed to the `RollHandler` when an action is clicked.
-    * `cssClass`: Optional. The CSS class applied to the button.
-    * `icon`: Optional. The icon displayed on the button in HTML format, e.g., `<i class="fas fa-plus" title="Bonus"></i>`.
-    * `img`: Optional. The image displayed on the button. See `Utils#getImage` for respecting TAH Core's 'Display Icons' module setting.
-    * `info1, info2, info3`: `{ class, text, title }`
-      * `class`: Optional. The CSS class applied to the DIV.
-      * `text`: The text.
-      * `title`: Optional. The title applied to the DIV.
-    * `selected`: Optional. Whether the action is selected in the HUD: `true` or `false`.
+    * `id`: String. The action id. Most commonly the item id.
+    * `name`: String. The action name displayed on the button.
+    * `encodedValue`: String. The value passed to the `RollHandler` when an action is clicked.
+    * `cssClass`: Optional. String. The CSS class applied to the button.
+    * `icon`: Optional. String. The icon displayed on the button in HTML format, e.g., `<i class="fas fa-plus" title="Bonus"></i>`.
+    * `img`: Optional. String. The image displayed on the button. See `Utils#getImage` for respecting TAH Core's 'Display Icons' module setting.
+    * `info1, info2, info3`: Optional. Object. `{ class, text, title }`
+      * `class`: Optional. String. The CSS class applied to the DIV.
+      * `text`: String. The text.
+      * `title`: Optional. String. The title applied to the DIV.
+    * `selected`: Optional. Boolean. Whether the action is selected in the HUD: `true` or `false`.
+    * `tooltip`: Optional. String. The tooltip HTML.
   * `groupData`: `{ id, type }`: The group data.
-    * `id`: The group id.
-    * `type`: The group type.
+    * `id`: String. The group id.
+    * `type`: String. The group type.
 
 * `addGroupInfo(groupData)`: Add group info to an existing group.
   * `groupData = { id, type, info }`: The group data.
-    * `id`: The group id.
-    * `type`: The group type.
-    * `info = { info1, info2, info3 }`: The group info object.
-      * `info1|info2|info3 = { class, text, title }`: The group info.
-        * `class`: The CSS class.
-        * `text`: The text.
-        * `title`: The tooltip.
+    * `id`: String. The group id.
+    * `type`: String. The group type.
+    * `info`: Object `{ info1, info2, info3 }` The group info object.
+      * `info1|info2|info3`: Object `{ class, text, title }` The group info.
+        * `class`: Optional. String. The CSS class.
+        * `text`: String. The text.
+        * `title`: Optional. String. The tooltip.
 
 ## ActionListExtender
 
