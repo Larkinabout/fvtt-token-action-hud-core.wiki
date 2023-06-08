@@ -54,8 +54,11 @@ When ticked, the grid layout is applied to all actions in the HUD. This setting 
 ## HUD Scale
 The scale of the HUD. Lower the number to decrease the scale of the HUD and raise the number to increase the scale of the HUD.
 
-## Enable Dragging
-When ticked, the HUD can be moved by clicking and dragging the top-level groups.
+## Dragging
+Choose when the HUD can be moved by clicking and dragging on of the top-level buttons. Choices are:
+- **Always**: Always allow the HUD to be moved.
+- **When Unlocked**: Only allow the HUD to be moved when the HUD is unlocked.
+- **Never**: Never allow the HUD to be moved.
 
 ## Enable HUD
 When ticked, the HUD is enabled. This setting can be toggled by pressing the 'Toggle HUD' hotkey (default is H).
@@ -75,8 +78,9 @@ When ticked, the HUD will show the user's assigned character. This is often used
 ## Display Character Name
 When ticked, the character's name will be displayed above the HUD. This setting is disabled when the HUD expands upwards.
 
-## Display Icons
-When ticked, icons will be displayed on the actions.
+## Icon Display
+Where available, choose whether to display icons on the actions.
+
 
 ## Click to Open Categories
 When ticked, the HUD groups open and close when clicked rather than hovered.
