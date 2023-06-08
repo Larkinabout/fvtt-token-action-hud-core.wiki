@@ -1,3 +1,15 @@
+# Token Action HUD Core 1.4.8
+## Tooltips
+A tooltip can be included for actions using the new `tooltip` property. For example:
+```js
+const tooltip = `<h3>Longsword</h3><p>Longswords can be one‑edged or two‑edged swords. Their blades are heavy and they're between 3 and 4 feet in length.</p>`
+const action = { id, name, encodedValue, tooltip }
+```
+
+Tooltips uses Foundry VTT's core tooltip functionality. Two CSS classes are available to provide custom CSS to the tooltips: `tah-tooltip` for V11 and `tah-tooltip-wrapper` for V10 support. `tah-tooltip` is added to Foundry VTT's `#tooltip` element, whereas `tah-tooltip-wrapper` is nested under the `#tooltip` element.
+
+The 'Tooltip Display' module setting allows users to display the tooltip as passed by the TAH system module (Full Tooltip), the action name (Name Only) or no tooltips. Other user control over the tooltip, such as whether to display additional information, should be set by the TAH system module as the formation of tooltips is likely to differ between systems.
+
 # Token Action HUD Core 1.4.0
 ## Categories and Subcategories
 References to 'categories' and 'subcategories' are replaced by 'groups'.
