@@ -152,45 +152,47 @@ Builds the action list and saves the HUD's actions to the actor.
 
 ### Available Methods
 * `addGroup(groupData, parentGroupData, update = false)`: Add a group to the HUD under the given parent group.
-  * `groupData`: `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
-    * `id`: The group id, e.g., 'weapons'.
-    * `name`: The group name as displayed on the HUD.
-    * `type`: The group type: 'system' or 'system-derived'.
-    * `settings`: Optional. `{ characterCount, collapse, showTitle , style }`
-      * `characterCount`: Optional. The number of characters to show for each action's name within the group.
-      * `collapse`: Optional. Whether to collapse the group on the HUD: `true` or `false`.
-      * `showTitle`: Optional. Whether to show the group's title on the HUD: `true` or `false`.
-      * `style`: Optional. The group style: `list` or `tab`.
-    * `isSelected`: Optional. Whether the group is shown on the HUD: `true` or `false`.
-    * `info1, info2, info3`: Optional. `{ class, text, title }`
-      * `class`: Optional. The CSS class applied to the DIV.
-      * `text`: The text.
-      * `title`: Optional. The title applied to the DIV.
-    * `subtitleClass`: The CSS class applied to the DIV. 
+  * `groupData`: Object. `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
+    * `id`: String. The group id, e.g., 'weapons'.
+    * `name`: String. The group name as displayed on the HUD.
+    * `type`: String. The group type: 'system' or 'system-derived'.
+    * `settings`: Optional. Object. `{ characterCount, collapse, showTitle , style }`
+      * `characterCount`: Optional. Number. The number of characters to show for each action's name within the group.
+      * `collapse`: Optional. Boolean. Whether to collapse the group on the HUD: `true` or `false`.
+      * `image`: Optional. String. The image displayed on the tab group button or next to the list group.
+      * `showTitle`: Optional. Boolean. Whether to show the group's title on the HUD: `true` or `false`.
+      * `style`: Optional. String. The group style: `list` or `tab`.
+    * `isSelected`: Optional. Boolean. Whether the group is shown on the HUD: `true` or `false`.
+    * `info1, info2, info3`: Optional. Object. `{ class, text, title }`
+      * `class`: Optional. String. The CSS class applied to the DIV.
+      * `text`: String. The text.
+      * `title`: Optional. String. The title applied to the DIV.
+    * `subtitleClass`: Optional. String. The CSS class applied to the DIV.
+    * `tooltip`: Optional. String. The tooltip HTML.
   * `parentGroupData`: `{ id, type }`
-    * `id`: The parent group id, e.g., 'inventory'.
-    * `type`: The parent group type: 'system' or 'system-derived'.
-  * `update`: Whether to update existing groups. Default is `false`.
+    * `id`: String. The parent group id, e.g., 'inventory'.
+    * `type`: String. The parent group type: 'system' or 'system-derived'.
+  * `update`: Optional. Boolean. Whether to update existing groups. Default is `false`.
 
 * `updateGroup(groupData, parentGroupData = null)`: Update existing groups or a group under the given parent group.
   * `groupData`: `{ id, type, settings, isSelected, info1, info2, info3, subtitleClass }`
-    * `id`: The group id, e.g., 'weapons'.
-    * `name`: The group name as displayed on the HUD.
-    * `type`: The group type: 'system' or 'system-derived'.
-    * `settings`: Optional. `{ characterCount, collapse, showTitle , style }`
-      * `characterCount`: Optional. The number of characters to show for each action's name within the group.
-      * `collapse`: Optional. Whether to collapse the group on the HUD: `true` or `false`.
-      * `showTitle`: Optional. Whether to show the group's title on the HUD: `true` or `false`.
-      * `style`: Optional. The group style: `list` or `tab`.
-    * `isSelected`: Optional. Whether the group is shown on the HUD: `true` or `false`.
-    * `info1, info2, info3`: Optional. `{ class, text, title }`
-      * `class`: Optional. The CSS class applied to the DIV.
-      * `text`: The text.
-      * `title`: Optional. The title applied to the DIV.
-    * `subtitleClass`: The CSS class applied to the DIV. 
-  * `parentGroupData`: `{ id, type }` Optional.
-    * `id`: The parent group id, e.g., 'inventory'.
-    * `type`: The parent group type: 'system' or 'system-derived'.
+    * `id`: String. The group id, e.g., 'weapons'.
+    * `name`: String. The group name as displayed on the HUD.
+    * `type`: String. The group type: 'system' or 'system-derived'.
+    * `settings`: Optional. Object. `{ characterCount, collapse, showTitle , style }`
+      * `characterCount`: Optional. Number. The number of characters to show for each action's name within the group.
+      * `collapse`: Optional. Boolean. Whether to collapse the group on the HUD: `true` or `false`.
+      * `showTitle`: Optional. Boolean. Whether to show the group's title on the HUD: `true` or `false`.
+      * `style`: Optional. String. The group style: `list` or `tab`.
+    * `isSelected`: Optional. Boolean. Whether the group is shown on the HUD: `true` or `false`.
+    * `info1, info2, info3`: Optional. Object. `{ class, text, title }`
+      * `class`: Optional. String. The CSS class applied to the DIV.
+      * `text`: String. The text.
+      * `title`: Optional. String. The title applied to the DIV.
+    * `subtitleClass`: Optional. String. The CSS class applied to the DIV. 
+  * `parentGroupData`: Optional. Object. `{ id, type }` 
+    * `id`: String. The parent group id, e.g., 'inventory'.
+    * `type`: String. The parent group type: 'system' or 'system-derived'.
 
 * `removeGroup(groupData)`: Remove a group from the HUD.
   * `groupData`: `{id, nestId}`
