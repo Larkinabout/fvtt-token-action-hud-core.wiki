@@ -81,8 +81,13 @@ When ticked, the character's name will be displayed above the HUD. This setting 
 ## Icon Display
 Where available, choose whether to display icons on the actions.
 
+## Tooltip Display
+Where available, choose how tooltips are displayed when actions are hovered. Choices are:
+- **Full Tooltip**: Display the full tooltip.
+- **Name Only**: Display the name only.
+- **No Tooltips**: Do not display tooltips.
 
-## Click to Open Categories
+## Click to Open
 When ticked, the HUD groups open and close when clicked rather than hovered.
 
 ## Open Item Sheet on Right-Click
@@ -102,6 +107,3 @@ When ticked, debug messages will be logged in the browser console. This setting 
 
 ## Reset HUD
 When ticked and 'Save Changes' is clicked, the HUD will reset to the default layout. This setting will untick itself once the HUD is reset.
-
-
-
