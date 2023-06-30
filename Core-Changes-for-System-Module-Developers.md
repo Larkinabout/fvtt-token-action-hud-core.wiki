@@ -1,3 +1,13 @@
+# Token Action HUD Core 1.4.10
+## Utils.getModuleVersion(moduleId)
+Added the `Utils.getModuleVersion(moduleId)` method to return a module's version. For example: `Utils.getModuleVersion('token-action-hud-core')`.
+
+## Utils.getStatusEffect(actor, statusId)
+Added the `getStatusEffect(actor, statusId)` method to return the first matching effect from an actor based on the status id. For example: `Utils.getStatusEffect(this.actor, 'dead')`. Works for Foundry VTT V10 and V11.
+
+## defaultSelected
+A `defaultSelected` property can be included to the group object when using the `ActionHandler.addGroup` method to set whether the group is selected by default. Default is `true`. This is useful when adding derived group where you want some groups to be available to add from the dialog but not added when its defined parent group is initially added.
+
 # Token Action HUD Core 1.4.8
 ## Tooltips
 A tooltip can be included for actions using the new `tooltip` property. For example:
