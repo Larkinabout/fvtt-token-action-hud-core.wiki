@@ -1,3 +1,35 @@
+# Token Action HUD Core 1.5.0
+## 'tokenActionHudCoreAddActionHandlerExtenders' hook
+A `tokenActionHudCoreAddActionHandlerExtenders` hook has been added to allow developers to extend the action handler outside of TAH Core and TAH system module code. The hook passes the `ActionHandler` class, which contains the `addActionHandlerExtender` method. TAH system module developers can continue to use this method inside their `ActionHandler.getActionHandler` override method.
+
+## ActionHandler.addActionHandlerExtender(actionHandlerExtender)
+Replaces the `addFurtherActionHandler` method, but otherwise remains the same.
+
+## RollHandler.renderItem
+Replaces the `doRenderItem` method. Will return `true` if the item was rendered. 
+
+## RollHandler.handleActionClick(event, encodedValue)
+Replaces the `doHandleActionEvent` method, but otherwise remains the same. This method is called when an action is either left-clicked or right-clicked.
+
+## RollHandler.handleActionHover(event, encodedValue)
+A new method called when an action is hovered over (mouseover) or away (mouseleave). Use the `event.type` to determine the state.
+
+## SystemManager.getActionHandler
+Replaces the `doGetActionHandler` method, but otherwise remains the same.
+
+## SystemManager.getRollHandler
+Replaces the `doGetRollHandler` method, but otherwise remains the same.
+
+## SystemManager.registerDefaults
+Replaces the `doRegisterDefaultFlags` method, but otherwise remains the same.
+
+## SystemManager.registerSettings
+Replaces the `doRegisterSettings` method, but otherwise remains the same.
+
+The methods previously deprecated in 1.4 have been removed: `ActionHandler.addActionsToActionList`, `Actionhandler.addSubcategoryInfo`, `ActionHandler.addSubcategoryToActionList`, `ActionHandler.sortItems`, `ActionHandler.sortItemsByName`.
+
+The 'categories' and 'subcategories' objects returned in the `doRegisterDefaultFlags` method and previously deprecated in 1.4 have been removed.
+
 # Token Action HUD Core 1.4.10
 ## Utils.getModuleVersion(moduleId)
 Added the `Utils.getModuleVersion(moduleId)` method to return a module's version. For example: `Utils.getModuleVersion('token-action-hud-core')`.
