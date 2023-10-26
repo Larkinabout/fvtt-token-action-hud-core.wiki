@@ -2,6 +2,9 @@
 ## 'tokenActionHudCoreAddActionHandlerExtenders' hook
 A `tokenActionHudCoreAddActionHandlerExtenders` hook has been added to allow developers to extend the action handler outside of TAH Core and TAH system module code. The hook passes the `ActionHandler` class, which contains the `addActionHandlerExtender` method. TAH system module developers can continue to use this method inside their `ActionHandler.getActionHandler` override method.
 
+## 'Open Item Sheet on Right-Click' Core Module Setting
+The 'Open Item Sheet on Right-Click' core module setting has been removed as it forced TAH system modules to either adhere to the setting or ignore it to use the right-click for other purposes. If you retain the functionality, you may wish to add a module setting to replicate the removed core setting to allow users to disable it as before. The `RollHandler.isRenderItem` method still exists, but it no longer checks for this setting and now only checks for a right-click and that no modifier keys (alt, ctrl, shift) are pressed. The `RollHandler.renderItem` method (renamed from `doRenderItem`) can still be used to render the item sheet.
+
 ## ActionHandler.addActionHandlerExtender(actionHandlerExtender)
 Replaces the `addFurtherActionHandler` method, but otherwise remains the same.
 
