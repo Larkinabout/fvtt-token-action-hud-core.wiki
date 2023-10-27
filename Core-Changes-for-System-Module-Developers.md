@@ -32,6 +32,12 @@ The 'Open Item Sheet on Right-Click' core module setting has been removed as it 
 ## ActionHandler.addActionHandlerExtender(actionHandlerExtender)
 Replaces the `addFurtherActionHandler` method, but otherwise remains the same.
 
+## ActionHandlerExtender
+Replaces the `ActionListExtender` class.
+
+## ActionHandlerExtender.extendActionHandler.
+Replaces the `extendActionList` method, but otherwise remains the same.
+
 ## RollHandler.renderItem
 Replaces the `doRenderItem` method. Will return `true` if the item was rendered. 
 
