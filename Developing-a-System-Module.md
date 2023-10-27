@@ -33,7 +33,7 @@ Extends TAH Core's ActionHandler class and builds system-defined actions for the
 Extends TAH Core's RollHandler class and handles action events triggered when an action is clicked.
 
 ### Required Methods
-* `doHandleActionEvent(event, encodedValue)`: Called by TAH Core to initiate the handling of action events by the TAH system module.
+* `handleActionClick(event, encodedValue)`: Called by TAH Core to initiate the handling of action events by the TAH system module.
   * **event:** The event.
   * **encodedValue:** The encoded value stored against the button.
 
@@ -50,14 +50,14 @@ Example:
 Extends TAH Core's SystemManager class and used by TAH Core to register the TAH system module's extended classes. This class must be passed from the TAH system module to TAH Core via the 'tokenActionHudSystemReady' hook. TAH Core will then call the following TAH system module methods:
 
 ### Required Methods
-* `doGetActionHandler`: Initialise and return the system module's ActionHandler.
-* `doGetRollHandler`: Initialise and return the system module's RollHandler.
-* `doRegisterDefaultFlags`: Register the system module's default HUD layout and groups.
-* `doRegisterSettings`: Register the system module's settings.
+* `getActionHandler`: Initialise and return the system module's ActionHandler.
+* `getRollHandler`: Initialise and return the system module's RollHandler.
+* `registerDefaults`: Register the system module's default HUD layout and groups.
+* `registerSettings`: Register the system module's settings.
 * `getAvailableRollHandlers`: Return a list of available roll handlers.
 
-### `doRegisterDefaultFlags`
-The `doRegisterDefaultFlags` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD via the dialogs.
+### `registerDefaults`
+The `registerDefaults` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD via the dialogs.
 
 * `defaults`: `{ layout, groups }` Default HUD layout and groups
   * `layout`: `[group, group, ...]`
@@ -233,9 +233,9 @@ Builds the action list and saves the HUD's actions to the actor.
         * `text`: String. The text.
         * `title`: Optional. String. The tooltip.
 
-## ActionListExtender
+## ActionHandlerExtender
 
-Extends the ActionHandler with the `extendActionList` method.
+Extends the ActionHandler with the `extendActionHandler` method.
 
 ## PreRollHandler
 
@@ -243,14 +243,14 @@ Handles action events before passing to the TAH system module.
 
 ## RollHandler
 
-Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#doHandleActionEvent`.
+Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#handleActionClick`.
 
 ### Available Methods/Variables
 * `actor`: Object. The actor object.
 * `alt`: Boolean. Whether the ALT key was pressed when the button was clicked.
 * `ctrl`: Boolean. Whether the CTRL key was pressed when the button was clicked.
 * `delimiter`: String. The delimiter character for using in the action's `encodedValue`. The default is `|`.
-* `doRenderItem(actor, itemId)`: Renders the item's sheet.
+* `renderItem(actor, itemId)`: Renders the item's sheet.
   * `actor`: The actor object.
   * `itemId`: The item's id.
 * `isRenderItem()`: Returns a boolean for whether the item sheet can be rendered.
