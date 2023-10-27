@@ -21,7 +21,7 @@ Use the 'registerStyles' method to add HUD styles. Your styles will be added to 
 ```
 
 ## Custom Width for Groups
-Groups under the top-level group can now be assigned a custom width by passing a `settings.customWidth' property in the `groupData` parameter of the `addGroup` method. Users can also set a custom width directly via the dialog available by right-clicking the group title while the HUD is unlocked.
+Groups under the top-level group can now be assigned a custom width by passing a `settings.customWidth` property in the `groupData` parameter of the `addGroup` method. Users can also set a custom width directly via the dialog available by right-clicking the group title while the HUD is unlocked.
 
 ## 'tokenActionHudCoreAddActionHandlerExtenders' hook
 A `tokenActionHudCoreAddActionHandlerExtenders` hook has been added to allow developers to extend the action handler outside of TAH Core and TAH system module code. The hook passes the `ActionHandler` class, which contains the `addActionHandlerExtender` method. TAH system module developers can continue to use this method inside their `ActionHandler.getActionHandler` override method.
