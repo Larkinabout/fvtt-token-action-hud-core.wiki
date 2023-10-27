@@ -1,4 +1,28 @@
 # Token Action HUD Core 1.5.0
+## SystemManager.registerStyles()
+Use the 'registerStyles' method to add HUD styles. Your styles will be added to Token Action HUD Core's 'Style' module setting. The method requires an object to be returned in the following format:
+
+```js
+{
+    myFirstStyle: {
+        class: 'tah-style-my-first-style', // The class to add to the main DOM element
+        file: 'tah-dnd5e-my-first-style', // The filename without the .css extension
+        moduleId: 'token-action-hud-dnd5e', // The TAH system module ID
+        name: 'My First Style' // The name to display in the setting drop-down list
+    },
+    mySecondStyle: {
+        class: 'tah-style-my-second-style',
+        file: 'tah-dnd5e-my-second-style',
+        moduleId: 'token-action-hud-dnd5e',
+        name: 'My Second Style'
+    },
+}
+
+```
+
+## Custom Width for Groups
+Groups under the top-level group can now be assigned a custom width by passing a `settings.customWidth' property in the `groupData` parameter of the `addGroup` method. Users can also set a custom width directly via the dialog available by right-clicking the group title while the HUD is unlocked.
+
 ## 'tokenActionHudCoreAddActionHandlerExtenders' hook
 A `tokenActionHudCoreAddActionHandlerExtenders` hook has been added to allow developers to extend the action handler outside of TAH Core and TAH system module code. The hook passes the `ActionHandler` class, which contains the `addActionHandlerExtender` method. TAH system module developers can continue to use this method inside their `ActionHandler.getActionHandler` override method.
 
@@ -15,7 +39,10 @@ Replaces the `doRenderItem` method. Will return `true` if the item was rendered.
 Replaces the `doHandleActionEvent` method, but otherwise remains the same. This method is called when an action is either left-clicked or right-clicked.
 
 ## RollHandler.handleActionHover(event, encodedValue)
-A new method called when an action is hovered over (mouseover) or away (mouseleave). Use the `event.type` to determine the state.
+A new override method called when an action is hovered over (mouseover) or away (mouseleave). Use the `event.type` to determine the state.
+
+## RollHandler.handleGroupClick(event, group)
+A new override method called when a group is right-clicked while the HUD is locked.
 
 ## SystemManager.getActionHandler
 Replaces the `doGetActionHandler` method, but otherwise remains the same.
