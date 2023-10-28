@@ -5,7 +5,7 @@ Use the 'registerStyles' method to add HUD styles. Your styles will be added to 
 ```js
 {
     myFirstStyle: {
-        class: 'tah-style-my-first-style', // The class to add to the main DOM element
+        class: 'tah-style-my-first-style', // The class to add to the first DIV element
         file: 'tah-dnd5e-my-first-style', // The filename without the .css extension
         moduleId: 'token-action-hud-dnd5e', // The TAH system module ID
         name: 'My First Style' // The name to display in the setting drop-down list
