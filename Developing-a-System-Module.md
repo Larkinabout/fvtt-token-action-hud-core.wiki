@@ -49,7 +49,7 @@ Example:
 * `handleActionHover(event, encodedValue)`: Called by TAH Core when an action on the HUD is hovered on or off.
   * **event:** The event.
   * **encodedValue:** The encoded value stored against the button.
-* `handleGroupClick(event, group)`: Called by TAH Core when a group on the HUD is right-clicked while the HUD is locked. Left-clicking while the HUD is locked is reserved for TAH Core's group toggle and right-clicking while the HUD is unnlocked is reserved for opening the group dialog.
+* `handleGroupClick(event, group)`: Called by TAH Core when a group on the HUD is right-clicked while the HUD is locked. Left-clicking while the HUD is locked is reserved for TAH Core's group toggle and right-clicking while the HUD is unlocked is reserved for opening the group dialog.
   * **event:** The event.
   * **group:** The group.
 
