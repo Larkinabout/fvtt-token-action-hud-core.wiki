@@ -33,17 +33,25 @@ Extends TAH Core's ActionHandler class and builds system-defined actions for the
 Extends TAH Core's RollHandler class and handles action events triggered when an action is clicked.
 
 ### Required Methods
-* `handleActionClick(event, encodedValue)`: Called by TAH Core to initiate the handling of action events by the TAH system module.
+* `handleActionClick(event, encodedValue)`: Called by TAH Core when an action on the HUD is left or right-clicked.
   * **event:** The event.
   * **encodedValue:** The encoded value stored against the button.
 
 Example: 
 1. The 'Club' action is clicked on the HUD.
-2. TAH Core calls the TAH system module's `doHandleActionEvent` method and passes `event` and `encodedValue` (e.g., `'item|lbeVmFOH3ZzSRn7V'`).
+2. TAH Core calls the TAH system module's `handleActionClick` method and passes `event` and `encodedValue` (e.g., `'item|lbeVmFOH3ZzSRn7V'`).
 3. The TAH system module decodes `encodedValue` into its component parts using `encodedValue.split(this.delimiter)` and passes the result into the variables: `actionType` and `actionId`.
 4. The component parts are resolved using `if` and `switch` functions to identify the action as an item use.
 5. The item object is retrieved from the actor object using `coreModule.api.Utils.getItem(this.actor, actionId)`.
 6. The item object's `use` method is called.
+
+### Available Methods
+* `handleActionHover(event, encodedValue)`: Called by TAH Core when an action on the HUD is hovered on or off.
+  * **event:** The event.
+  * **encodedValue:** The encoded value stored against the button.
+* `handleGroupClick(event, group)`: Called by TAH Core when a group on the HUD is right-clicked while the HUD is locked. Left-clicking while the HUD is locked is reserved for TAH Core's group toggle and right-clicking while the HUD is unnlocked is reserved for opening the group dialog.
+  * **event:** The event.
+  * **group:** The group.
 
 ## SystemManager
 
@@ -51,10 +59,9 @@ Extends TAH Core's SystemManager class and used by TAH Core to register the TAH 
 
 ### Required Methods
 * `getActionHandler`: Initialise and return the system module's ActionHandler.
+* `getAvailableRollHandlers`: Return a list of available roll handlers.
 * `getRollHandler`: Initialise and return the system module's RollHandler.
 * `registerDefaults`: Register the system module's default HUD layout and groups.
-* `registerSettings`: Register the system module's settings.
-* `getAvailableRollHandlers`: Return a list of available roll handlers.
 
 ### `registerDefaults`
 The `registerDefaults` method requires the TAH system module to return an object containing the default HUD layout and the groups available for the user to add to the HUD via the dialogs.
@@ -103,6 +110,27 @@ This example code shows the expected format:
         { id: 'weapons', name: 'Weapons', type: 'system' },
         { ... }
     ]
+}
+```
+
+### Available Methods
+* `registerSettings(onChangeFunction)`: Register the system module's settings.
+  * **onChangeFunction:** This function can be called in the registered settings `onChange` parameter to trigger TAH Core's own settings update process when a TAH system setting is updated.
+* `registerStyles`: Register the system module's HUD styles to display in TAH Core's 'Style' module setting. This method requires an object to be returned in the following format:
+```js
+{
+    myFirstStyle: {
+        class: 'tah-style-my-first-style', // The class to add to the first DIV element
+        file: 'tah-dnd5e-my-first-style', // The CSS filename without the .css extension
+        moduleId: 'token-action-hud-dnd5e', // The TAH system module ID
+        name: 'My First Style' // The name to display in the setting drop-down list
+    },
+    mySecondStyle: {
+        class: 'tah-style-my-second-style',
+        file: 'tah-dnd5e-my-second-style',
+        moduleId: 'token-action-hud-dnd5e',
+        name: 'My Second Style'
+    },
 }
 ```
 
