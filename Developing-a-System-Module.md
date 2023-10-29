@@ -114,7 +114,7 @@ This example code shows the expected format:
 ```
 
 ### Available Methods
-* `registerSettings(onChangeFunction)`: Register the system module's settings.
+* `registerSettings(onChangeFunction)`: Register the system module's settings. Called by TAH Core when registering its own settings.
   * **onChangeFunction:** This function can be called in the registered settings `onChange` parameter to trigger TAH Core's own settings update process when a TAH system setting is updated.
 * `registerStyles`: Register the system module's HUD styles to display in TAH Core's 'Style' module setting. This method requires an object to be returned in the following format:
 ```js
