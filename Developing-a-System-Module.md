@@ -183,7 +183,7 @@ Builds the action list and saves the HUD's actions to the actor.
 
 ### Available Methods
 * `addGroup(groupData, parentGroupData, update = false)`: Add a group to the HUD under the given parent group.
-  * `groupData`: Object. `{ id, type, settings, defaultSelected, selected, info1, info2, info3, subtitleClass }`
+  * `groupData`: Object. `{ id, name, type, settings, defaultSelected, selected, info1, info2, info3, subtitleClass, system, tooltip }`
     * `id`: String. The group id, e.g., 'weapons'.
     * `name`: String. The group name as displayed on the HUD.
     * `type`: String. The group type: 'system' or 'system-derived'.
@@ -200,6 +200,7 @@ Builds the action list and saves the HUD's actions to the actor.
       * `text`: String. The text.
       * `title`: Optional. String. The title applied to the DIV.
     * `subtitleClass`: Optional. String. The CSS class applied to the DIV.
+    * `system`: Optional. Object. Use to store additional properties.
     * `tooltip`: Optional. String. The tooltip HTML.
   * `parentGroupData`: `{ id, type }`
     * `id`: String. The parent group id, e.g., 'inventory'.
@@ -207,7 +208,7 @@ Builds the action list and saves the HUD's actions to the actor.
   * `update`: Optional. Boolean. Whether to update existing groups. Default is `false`.
 
 * `updateGroup(groupData, parentGroupData = null)`: Update existing groups or a group under the given parent group.
-  * `groupData`: `{ id, type, settings, selected, info1, info2, info3, subtitleClass }`
+  * `groupData`: `{ id, name, type, settings, selected, info1, info2, info3, subtitleClass, system, tooltip }`
     * `id`: String. The group id, e.g., 'weapons'.
     * `name`: String. The group name as displayed on the HUD.
     * `type`: String. The group type: 'system' or 'system-derived'.
@@ -223,6 +224,7 @@ Builds the action list and saves the HUD's actions to the actor.
       * `text`: String. The text.
       * `title`: Optional. String. The title applied to the DIV.
     * `subtitleClass`: Optional. String. The CSS class applied to the DIV.
+    * `system`: Optional. Object. Use to store additional properties.
     * `tooltip`: Optional. String. The tooltip HTML.
   * `parentGroupData`: Optional. Object. `{ id, type }` 
     * `id`: String. The parent group id, e.g., 'inventory'.
@@ -234,7 +236,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `nestId`: Optional. String. Use to remove a specific group.
 
 * `addActions(actionsData, groupData)`: Add a list of actions to the HUD under the given group.
-  * `actionsData`: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected }, {...}]`
+  * `actionsData`: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected, system, tooltip }, {...}]`
     * `id`: String. The action id. Most commonly the item id.
     * `name`: String. The action name displayed on the button.
     * `encodedValue`: String. The value passed to the `RollHandler` when an action is clicked.
@@ -246,6 +248,7 @@ Builds the action list and saves the HUD's actions to the actor.
       * `text`: String. The text.
       * `title`: Optional. String. The title applied to the DIV.
     * `selected`: Optional. Boolean. Whether the action is selected in the HUD: `true` or `false`.
+    * `system`: Optional. Object. Use to store additional properties.
     * `tooltip`: Optional. String. The tooltip HTML.
   * `groupData`: `{ id, type }`: The group data.
     * `id`: String. The group id.
