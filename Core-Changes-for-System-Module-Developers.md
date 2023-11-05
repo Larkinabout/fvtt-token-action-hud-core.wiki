@@ -1,3 +1,7 @@
+# Token Action HUD Core 1.5.2
+## system
+Added a `system` object to the `action` and `group` objects to enable additional properties to be stored within those objects.
+
 # Token Action HUD Core 1.5.0
 ## SystemManager.registerStyles()
 Use the 'registerStyles' method to add HUD styles. Your styles will be added to Token Action HUD Core's 'Style' module setting. The method requires an object to be returned in the following format:
