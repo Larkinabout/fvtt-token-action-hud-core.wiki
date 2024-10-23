@@ -1,6 +1,6 @@
 # Token Action HUD Core 1.7.0
 ## `onClick` and `onHover`
-Two new properties (`onClick` and `onHover`) can be set against the `action` object passed to the `ActonHandler.addActions` method. These properties expect a function and, if set, are called when an action is clicked or hovered, respectively, instead of calling the `RollHandler.handleActionClick` or `RollHandler.handleActionHover` methods.
+Two new properties (`onClick` and `onHover`) can be set against the `action` object passed to the `ActonHandler.addActions` method. These properties expect a function and, if set, are called when an action is clicked or hovered instead of calling the `RollHandler.handleActionClick` or `RollHandler.handleActionHover` methods.
 
 These properties potentially allows all action handling including events to be handled within the `ActionHandler` instead of using a `RollHandler` instance.
 
