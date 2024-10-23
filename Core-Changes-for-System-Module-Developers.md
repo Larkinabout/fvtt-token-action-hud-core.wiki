@@ -1,8 +1,11 @@
 # Token Action HUD Core 2.0.0
+## `encodedValue`
+The `encodedValue` or button value is still  available and passed to the `handleActionClick` method, however its use is deprecated in favour of the two methods described following.
+
 ## `action.onClick` and `action.onHover`
 Two new properties (`onClick` and `onHover`) can be set against the `action` object passed to the `ActonHandler.addActions` method. These properties expect a function and, if set, are called when an action is clicked or hovered instead of calling the `RollHandler.handleActionClick` or `RollHandler.handleActionHover` methods.
 
-These properties potentially allows all action handling including events to be handled within the `ActionHandler` instead of using a `RollHandler` instance.
+These properties enables all action handling including events to be handled within the `ActionHandler` instead of using a separate `RollHandler` instance.
 
 ### Example
 ```js
