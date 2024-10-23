@@ -1,17 +1,65 @@
 # Token Action HUD Core 1.7.0
-## action.onClick
-Added an `onClick` property to the `action` object. This property expects a function and, if set, is called when an action is clicked instead of calling the `RollHandler.handleActionClick` method. 
+## `onClick` and `onHover`
+Two new properties (`onClick` and `onHover`) can be set against the `action` object passed to the `ActonHandler.addActions` method. These properties expect a function and, if set, are called when an action is clicked or hovered, respectively, instead of calling the `RollHandler.handleActionClick` or `RollHandler.handleActionHover` methods.
 
-This addition potentially allows all action handling including click events to be done within the `ActionHandler` instead of using a `RollHandler` instance.
+These properties potentially allows all action handling including events to be handled within the `ActionHandler` instead of using a `RollHandler` instance.
 
-## action.onHover
-Added an `onHover` property to the `action` object. This property expects a function and, if set, is called when an action is hovered instead of calling the `RollHandler.handleActionHover` method. 
+### Example
+```js
+const actions = [];
 
-This addition potentially allows all action handling including hover events to be done within the `ActionHandler` instead of using a `RollHandler` instance.
+actions.push({
+  id: "toggleCombat",
+  name: token.inCombat ? "Remove from Combat" : "Add to Combat",
+  onClick: async () => {
+    const token = Utils.getFirstControlledToken();
+    await token.document.toggleCombatant();
+  }
+})
+
+...
+
+this.addActions(actions, group);
+```
 
 ## RollHandler.action
-If using a RollHandler instance to handle click and hover events, the associated action is available using `this.action` within a RollHandler instance.
+If using a RollHandler instance to handle action click and hover events, the associated action is now made available using `this.action` within a RollHandler instance. For example, instead of decoding the action's `encodedValue`, you could instead pass the component parts into the `system` object and access these directly using `this.action.system`.
 
+### Example
+```js
+const { actionId, actionType } = this.action.system;
+
+switch(actionType) {
+  ...
+
+  case "weapon":
+    this.useItem(event, actor, actionId);
+    break;
+  
+  ...
+}
+
+...
+
+useItem(event, actor, actionId) {
+  const item = coreModule.api.Utils.getItem(actor, actionId);
+
+  item.use({ event, legacy: false });
+}   
+```
+
+## Properties in ActionHandler and RollHandler
+The following properties are available in both the ActionHandler and RollHandler instances:
+* `actor`: The actor object for the controlled token.
+* `actors` An array of actor objects for the controlled tokens.
+* `token`: The token object for the controlled token.
+* `tokens`: An array of token objects for the controlled tokens.
+* `isRightClick`: A boolean indicating whether the action was right-clicked.
+* `isAlt`: A boolean indicating whether the ALT key was pressed when the action was clicked.
+* `isCtrl`: A boolean indicating whether the CTRL key was pressed when the action was clicked.
+* `isShift`: A boolean indicating whether the SHIFT key was pressed when the action was clicked.
+* `isHover`: A boolean indicating whether the action was hovered over: true or hovered off: false.
+ 
 # Token Action HUD Core 1.5.2
 ## system
 Added a `system` object to the `action` and `group` objects to enable additional properties to be stored within those objects.
