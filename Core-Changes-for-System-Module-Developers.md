@@ -1,5 +1,5 @@
 # Token Action HUD Core 2.0.0
-## `onClick` and `onHover`
+## `action.onClick` and `action.onHover`
 Two new properties (`onClick` and `onHover`) can be set against the `action` object passed to the `ActonHandler.addActions` method. These properties expect a function and, if set, are called when an action is clicked or hovered instead of calling the `RollHandler.handleActionClick` or `RollHandler.handleActionHover` methods.
 
 These properties potentially allows all action handling including events to be handled within the `ActionHandler` instead of using a `RollHandler` instance.
@@ -17,7 +17,29 @@ actions.push({
   }
 })
 
-...
+this.addActions(actions, group);
+```
+
+## `action.tooltip`
+The `tooltip` property on the `action` object now expects an object, though a string is still handled. When passing an object, the following properties are handled:
+* `content`: The content of the tooltip.
+* `class`: A CSS class to apply to the tooltip.
+* `direction`: The direction to display the tooltip: UP, DOWN, LEFT, RIGHT, CENTER
+
+```js
+const actions = [];
+
+const tooltip = {
+  content: "<div><h3>Prone</h3><ul><li>A prone creature's only movement option is to crawl, unless it stands up and thereby ends the condition.</li><li>The creature has disadvantage on attack rolls.</li><li>An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage.</li></ul></div>",
+  class: "tah-system-tooltip",
+  direction: "LEFT"
+}
+
+actions.push({
+  id: "prone",
+  name: "Prone",
+  tooltip
+});
 
 this.addActions(actions, group);
 ```
@@ -30,16 +52,10 @@ If using a RollHandler instance to handle action click and hover events, the ass
 const { actionId, actionType } = this.action.system;
 
 switch(actionType) {
-  ...
-
   case "weapon":
     this.useItem(event, actor, actionId);
     break;
-  
-  ...
 }
-
-...
 
 useItem(event, actor, actionId) {
   const item = coreModule.api.Utils.getItem(actor, actionId);
