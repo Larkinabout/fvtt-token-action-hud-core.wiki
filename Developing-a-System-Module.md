@@ -8,12 +8,11 @@ TAH Core drives the Token Action HUD application. It provides base classes for T
 A Token Action HUD system module template is available here: [Larkinabout/fvtt-token-action-hud-template](https://github.com/Larkinabout/fvtt-token-action-hud-template)
 
 ## Token Action HUD system modules (TAH system module)
-TAH system modules are responsible for building out the groups and actions related to the system. They also define the base layout of the HUD as well as the system-defined subcategories available to the user.
+TAH system modules are responsible for building out the groups and actions related to the system. They also define the base layout of the HUD as well as the system-defined groups available to the user.
 
 A TAH system module will have the following at a minimum:
 
 * An ActionHandler class, which extends TAH Core's ActionHandler class.
-* A RollHandler class, which extends TAH Core's RollHandler class.
 * A SystemManager class, which extends TAH Core's SystemManager class.
 * A callback handler for TAH Core's _tokenActionHudCoreApiReady_ hook.
 * A _tokenActionHudSystemReady_ hook to pass its SystemManager class and its required core module version to TAH Core.
@@ -236,7 +235,7 @@ Builds the action list and saves the HUD's actions to the actor.
     * `nestId`: Optional. String. Use to remove a specific group.
 
 * `addActions(actionsData, groupData)`: Add a list of actions to the HUD under the given group.
-  * `actionsData`: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected, system, tooltip }, {...}]`
+  * `actionsData`: `[{ id, name, encodedValue, cssClass, info1, info2, info3, selected, system, tooltip, onClick, onHover }, {...}]`
     * `id`: String. The action id. Most commonly the item id.
     * `name`: String. The action name displayed on the button.
     * `encodedValue`: String. The value passed to the `RollHandler` when an action is clicked.
@@ -249,7 +248,12 @@ Builds the action list and saves the HUD's actions to the actor.
       * `title`: Optional. String. The title applied to the DIV.
     * `selected`: Optional. Boolean. Whether the action is selected in the HUD: `true` or `false`.
     * `system`: Optional. Object. Use to store additional properties.
-    * `tooltip`: Optional. String. The tooltip HTML.
+    * `tooltip`: Optional. Object. `{ content, class, direction }`
+      * `content`: String. The tooltip HTML content.
+      * `class`: Optional. String. A CSS class.
+      * `direction`: Optional. String. Direction to open the tooltip: LEFT, RIGHT, TOP, BOTTOM, CENTER.
+    * `onClick`: Optional. Function. Function to execute when the action is clicked.
+    * `onHover`: Optional. Function. Function to execute when the action is hovered.
   * `groupData`: `{ id, type }`: The group data.
     * `id`: String. The group id.
     * `type`: String. The group type.
@@ -277,17 +281,20 @@ Handles action events before passing to the TAH system module.
 Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#handleActionClick`.
 
 ### Available Methods/Variables
-* `actor`: Object. The actor object.
-* `alt`: Boolean. Whether the ALT key was pressed when the button was clicked.
-* `ctrl`: Boolean. Whether the CTRL key was pressed when the button was clicked.
+* `actor`: Object. The actor object for the controlled token.
+* `actors`: Array. Array of actor objects for the controlled tokens.
 * `delimiter`: String. The delimiter character for using in the action's `encodedValue`. The default is `|`.
+* `isAlt`: Boolean. Whether the ALT key was pressed when the button was clicked.
+* `isCtrl`: Boolean. Whether the CTRL key was pressed when the button was clicked.
+* `isHover`: Returns a boolean for whether the action is hovered.
+* `isRenderItem()`: Returns a boolean for whether the item sheet can be rendered.
+* `isRightClick`: Boolean. Whether the button was right-clicked.
+* `isShift`: Boolean. Whether the SHIFT key was pressed when the button was clicked.
 * `renderItem(actor, itemId)`: Renders the item's sheet.
   * `actor`: The actor object.
   * `itemId`: The item's id.
-* `isRenderItem()`: Returns a boolean for whether the item sheet can be rendered.
-* `rightClick`: Boolean. Whether the button was right-clicked.
-* `shift`: Boolean. Whether the SHIFT key was pressed when the button was clicked.
-* `token`: Object. The token object.
+* `token`: Object. The token object for the controlled token.
+* `tokens`: Array. Array of token objects for the controlled tokens.
 
 ## SystemManager
 
@@ -376,6 +383,8 @@ Token Action HUD Core has a number of built in styles/themes available for the u
 * tah-style-foundry-vtt
 * tah-style-high-contrast
 * tah-style-pathfinder
+* tah-style-docked-left
+* tah-style-docked-right
 
 # Hooks
 
