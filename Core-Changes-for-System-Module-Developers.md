@@ -1,3 +1,17 @@
+# Token Action HUD Core 1.7.0
+## action.onClick
+Added an `onClick` property to the `action` object. This property expects a function and, if set, is called when an action is clicked instead of calling the `RollHandler.handleActionClick` method. 
+
+This addition potentially allows all action handling including click events to be done within the `ActionHandler` instead of using a `RollHandler` instance.
+
+## action.onHover
+Added an `onHover` property to the `action` object. This property expects a function and, if set, is called when an action is hovered instead of calling the `RollHandler.handleActionHover` method. 
+
+This addition potentially allows all action handling including hover events to be done within the `ActionHandler` instead of using a `RollHandler` instance.
+
+## RollHandler.action
+If using a RollHandler instance to handle click and hover events, the associated action is available using `this.action` within a RollHandler instance.
+
 # Token Action HUD Core 1.5.2
 ## system
 Added a `system` object to the `action` and `group` objects to enable additional properties to be stored within those objects.
