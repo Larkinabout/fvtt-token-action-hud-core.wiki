@@ -31,6 +31,9 @@ Extends TAH Core's ActionHandler class and builds system-defined actions for the
 
 Extends TAH Core's RollHandler class and handles action events triggered when an action is clicked.
 
+> [!NOTE]  
+> As of Token Action HUD Core 2.0.0, click and hover events associated with an action can also be handled directly by the action's `onClick` and `onHover` properties added within the ActionHandler class.
+
 ### Required Methods
 * `handleActionClick(event, encodedValue)`: Called by TAH Core when an action on the HUD is left or right-clicked.
   * **event:** The event.
@@ -51,6 +54,23 @@ Example:
 * `handleGroupClick(event, group)`: Called by TAH Core when a group on the HUD is right-clicked while the HUD is locked. Left-clicking while the HUD is locked is reserved for TAH Core's group toggle and right-clicking while the HUD is unlocked is reserved for opening the group dialog.
   * **event:** The event.
   * **group:** The group.
+
+### Available Properties
+* `action`: Object. The action object.
+* `actor`: Object. The actor object for the controlled token.
+* `actors`: Array. Array of actor objects for the controlled tokens.
+* `delimiter`: String. The delimiter character for using in the action's `encodedValue`. The default is `|`.
+* `isAlt`: Boolean. Whether the ALT key was pressed when the button was clicked.
+* `isCtrl`: Boolean. Whether the CTRL key was pressed when the button was clicked.
+* `isHover`: Returns a boolean for whether the action is hovered.
+* `isRenderItem()`: Returns a boolean for whether the item sheet can be rendered.
+* `isRightClick`: Boolean. Whether the button was right-clicked.
+* `isShift`: Boolean. Whether the SHIFT key was pressed when the button was clicked.
+* `renderItem(actor, itemId)`: Renders the item's sheet.
+  * `actor`: The actor object.
+  * `itemId`: The item's id.
+* `token`: Object. The token object for the controlled token.
+* `tokens`: Array. Array of token objects for the controlled tokens
 
 ## SystemManager
 
@@ -174,12 +194,6 @@ This is the required core module version in the format: `Major.Minor` or `Major.
 
 Builds the action list and saves the HUD's actions to the actor.
 
-### Available Variables
-- `actor`: Object. The actor object.
-- `characterName`: String. The actor's character name.
-- `delimiter`: String. The delimiter character for using in the action's `encodedValue`. The default is `|`.
-- `token`: Object. The token object.
-
 ### Available Methods
 * `addGroup(groupData, parentGroupData, update = false)`: Add a group to the HUD under the given parent group.
   * `groupData`: Object. `{ id, name, type, settings, defaultSelected, selected, info1, info2, info3, subtitleClass, system, tooltip }`
@@ -200,7 +214,10 @@ Builds the action list and saves the HUD's actions to the actor.
       * `title`: Optional. String. The title applied to the DIV.
     * `subtitleClass`: Optional. String. The CSS class applied to the DIV.
     * `system`: Optional. Object. Use to store additional properties.
-    * `tooltip`: Optional. String. The tooltip HTML.
+    * `tooltip`: Optional. Object. `{ content, class, direction }`
+        * `content`: String. The tooltip HTML content.
+        * `class`: Optional. String. A CSS class.
+        * `direction`: Optional. String. Direction to open the tooltip: LEFT, RIGHT, TOP, BOTTOM, CENTER.
   * `parentGroupData`: `{ id, type }`
     * `id`: String. The parent group id, e.g., 'inventory'.
     * `type`: String. The parent group type: 'system' or 'system-derived'.
@@ -224,7 +241,10 @@ Builds the action list and saves the HUD's actions to the actor.
       * `title`: Optional. String. The title applied to the DIV.
     * `subtitleClass`: Optional. String. The CSS class applied to the DIV.
     * `system`: Optional. Object. Use to store additional properties.
-    * `tooltip`: Optional. String. The tooltip HTML.
+    * `tooltip`: Optional. Object. `{ content, class, direction }`
+        * `content`: String. The tooltip HTML content.
+        * `class`: Optional. String. A CSS class.
+        * `direction`: Optional. String. Direction to open the tooltip: LEFT, RIGHT, TOP, BOTTOM, CENTER.
   * `parentGroupData`: Optional. Object. `{ id, type }` 
     * `id`: String. The parent group id, e.g., 'inventory'.
     * `type`: String. The parent group type: 'system' or 'system-derived'.
@@ -268,6 +288,19 @@ Builds the action list and saves the HUD's actions to the actor.
         * `text`: String. The text.
         * `title`: Optional. String. The tooltip.
 
+### Available Properties
+* `actor`: Object. The actor object for the controlled token.
+* `actors`: Array. Array of actor objects for the controlled tokens.
+- `characterName`: String. The actor's character name.
+* `delimiter`: String. The delimiter character for using in the action's `encodedValue`. The default is `|`.
+* `isAlt`: Boolean. Whether the ALT key was pressed when the button was clicked.
+* `isCtrl`: Boolean. Whether the CTRL key was pressed when the button was clicked.
+* `isHover`: Returns a boolean for whether the action is hovered.
+* `isRightClick`: Boolean. Whether the button was right-clicked.
+* `isShift`: Boolean. Whether the SHIFT key was pressed when the button was clicked.
+* `token`: Object. The token object for the controlled token.
+* `tokens`: Array. Array of token objects for the controlled tokens
+
 ## ActionHandlerExtender
 
 Extends the ActionHandler with the `extendActionHandler` method.
@@ -280,7 +313,7 @@ Handles action events before passing to the TAH system module.
 
 Registers key presses, handles core-defined actions and calls the TAH system module's `RollHandler#handleActionClick`.
 
-### Available Methods/Variables
+### Available Methods/Properties
 * `actor`: Object. The actor object for the controlled token.
 * `actors`: Array. Array of actor objects for the controlled tokens.
 * `delimiter`: String. The delimiter character for using in the action's `encodedValue`. The default is `|`.
