@@ -1,4 +1,11 @@
 # Token Action HUD Core 2.0.0
+## Removed Methods
+The following method previously deprecated have now been removed:
+* **doGetActionHandler**: Use `getActionHandler`
+* **doGetRollHandler**: Use `getRollHandler`
+* **doRegisterSettings**: Use `registerSettings`
+* **doRegisterDefaultFlags**: Use `registerDefaults`
+
 ## `encodedValue`
 The `encodedValue` or button value is still  available and passed to the `handleActionClick` and `handleActionHover` method, however its use is deprecated in favour of the two methods described.
 
