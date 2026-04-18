@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This guide is currently out of date for version 2.1.0+ of the module.
+
 # HUD
 
 ## Unlock/Lock the HUD
