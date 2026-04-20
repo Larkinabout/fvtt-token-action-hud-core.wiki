@@ -4,13 +4,13 @@
 # HUD
 
 ## Unlock/Lock the HUD
-<img width="1400" height="850" alt="token-action-hud-lock-unlock-hud" src="https://github.com/user-attachments/assets/8e9f2f7b-deee-4827-be45-5953ab3d6243" />
+<img width="1000" alt="token-action-hud-lock-unlock-hud" src="https://github.com/user-attachments/assets/8e9f2f7b-deee-4827-be45-5953ab3d6243" />
 
 ## Collapse/Expand the HUD
-<img width="1400" height="850" alt="token-action-hud-collapse-expand-huf" src="https://github.com/user-attachments/assets/10f580bc-26b9-4841-9b7d-7d5843694600" />
+<img width="1000" alt="token-action-hud-collapse-expand-huf" src="https://github.com/user-attachments/assets/10f580bc-26b9-4841-9b7d-7d5843694600" />
 
 ## Reset Layout
-<img width="1400" height="850" alt="token-action-hud-reset-layout" src="https://github.com/user-attachments/assets/5dcb67d4-b5e8-4aa9-a225-9c706dc9469f" />
+<img width="1000" alt="token-action-hud-reset-layout" src="https://github.com/user-attachments/assets/5dcb67d4-b5e8-4aa9-a225-9c706dc9469f" />
 
 # Groups
 
@@ -18,33 +18,33 @@
 <img width="1400" height="850" alt="token-action-hud-add-group" src="https://github.com/user-attachments/assets/9e341c1a-962a-48de-a419-cfc2cc3725ee" />
 
 ## Remove a Group
-<img width="1400" height="850" alt="token-action-hud-delete-group" src="https://github.com/user-attachments/assets/7b85b5ce-bd11-4609-8a44-d3dd430d6dc3" />
+<img width="1000" alt="token-action-hud-delete-group" src="https://github.com/user-attachments/assets/7b85b5ce-bd11-4609-8a44-d3dd430d6dc3" />
 
 ## Move a Group
-<img width="1400" height="850" alt="token-action-hud-move-group" src="https://github.com/user-attachments/assets/69793d7b-0b7c-48b5-ab9c-72a8809f9de3" />
+<img width="1000" alt="token-action-hud-move-group" src="https://github.com/user-attachments/assets/69793d7b-0b7c-48b5-ab9c-72a8809f9de3" />
 
 ## Add a Subgroup
-<img width="1400" height="850" alt="token-action-hud-add-subgroup" src="https://github.com/user-attachments/assets/146c04cc-e4e8-4109-a8d1-1cba4e48d375" />
+<img width="1000" alt="token-action-hud-add-subgroup" src="https://github.com/user-attachments/assets/146c04cc-e4e8-4109-a8d1-1cba4e48d375" />
 
 ## Add Image to Group
-<img width="1400" height="850" alt="token-action-hud-add-image-to-group" src="https://github.com/user-attachments/assets/ed2ea49c-95b3-413e-b5f5-1da3408b1a0a" />
+<img width="1000" alt="token-action-hud-add-image-to-group" src="https://github.com/user-attachments/assets/ed2ea49c-95b3-413e-b5f5-1da3408b1a0a" />
 
 # Hide Group Name
-<img width="1400" height="850" alt="token-action-hud-hide-group-name" src="https://github.com/user-attachments/assets/8b20cfe7-d0c7-4633-8994-45f30a91c119" />
+<img width="1000" alt="token-action-hud-hide-group-name" src="https://github.com/user-attachments/assets/8b20cfe7-d0c7-4633-8994-45f30a91c119" />
 
 # Actions
 
 ## Add an Action
-<img width="1400" height="850" alt="token-action-hud-add-action" src="https://github.com/user-attachments/assets/4b44d61e-22b1-424f-96ad-585a7627b3fb" />
+<img width="1000" alt="token-action-hud-add-action" src="https://github.com/user-attachments/assets/4b44d61e-22b1-424f-96ad-585a7627b3fb" />
 
 ## Delete an Action
-<img width="1400" height="850" alt="token-action-hud-delete-action" src="https://github.com/user-attachments/assets/41ef91a4-ee61-41a2-a9eb-32410e8d9960" />
+<img width="1000" alt="token-action-hud-delete-action" src="https://github.com/user-attachments/assets/41ef91a4-ee61-41a2-a9eb-32410e8d9960" />
 
 ## Sort Actions Alphabetically
-<img width="1400" height="850" alt="token-action-hud-sort-actions" src="https://github.com/user-attachments/assets/7797ff84-1475-484f-bdfa-f4cea6bf126f" />
+<img width="1000" alt="token-action-hud-sort-actions" src="https://github.com/user-attachments/assets/7797ff84-1475-484f-bdfa-f4cea6bf126f" />
 
 ## Reset Actions in All Groups
-<img width="1400" height="850" alt="token-action-hud-reset-actions" src="https://github.com/user-attachments/assets/269c5ba8-a4c8-46de-b690-ee602586c4a6" />
+<img width="1000" alt="token-action-hud-reset-actions" src="https://github.com/user-attachments/assets/269c5ba8-a4c8-46de-b690-ee602586c4a6" />
 
 # Module Settings
 
