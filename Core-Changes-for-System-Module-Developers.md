@@ -1,3 +1,43 @@
+# Token Action HUD Core 2.1.0
+## Required Core Module Version
+`requiredCoreModuleVersion` now supports passing a major version only, for example: `requiredCoreModuleVersion: "2"`.
+
+## New Hooks
+  - **tokenActionHudCoreGroupContextMenu**: Use to add or remove items from the group/subgroup context menu.
+  - **tokenActionHudCoreActionContextMenu**: Use to add or remove items from the action context menu.
+  - **tokenActionHudCoreGroupClick** : Use to intercept group clicks.
+  - **tokenActionHudCoreActionClick** : Use to intercept action clicks.
+  - **tokenActionHudCorePreRender**: Use to modify the HUD before it is rendered.
+  - **tokenActionHudCoreLockChanged**: Use to react to HUD locking/unlocking.
+
+## Context Menu
+A context menu can be used by system modules for actions by passing `hasContextMenu: true` in `createAction` and adding context menu items via the `tokenActionHudCoreActionContextMenu` hook.
+
+### Example
+```js
+// Right-click Equip on unequipped inventory items
+actionHandler.createAction({
+  id: item.id,
+  name: item.name,
+  hasContextMenu: true,
+  system: { equipped: item.system.equipped }
+});
+
+Hooks.on("tokenActionHudCoreActionContextMenu", (items, hudManager) => {
+  items.push({
+    label: "Equip",
+    icon: "<i class='fa-solid fa-shield'></i>",
+    visible: target => {
+      const action = hudManager.actionHandler.availableActions.get(target.dataset.actionId);
+      return action?.system?.equipped === false;
+    },
+    onClick: (event, target) => {
+      hudManager.actor.items.get(target.dataset.actionId)?.update({ "system.equipped": true });
+    }
+   });
+});
+```
+
 # Token Action HUD Core 2.0.0
 ## Removed Methods
 The following method previously deprecated have now been removed:
