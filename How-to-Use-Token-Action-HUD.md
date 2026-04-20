@@ -15,7 +15,7 @@
 # Groups
 
 ## Add a Group
-<img width="1400" height="850" alt="token-action-hud-add-group" src="https://github.com/user-attachments/assets/9e341c1a-962a-48de-a419-cfc2cc3725ee" />
+<img width="1000" alt="token-action-hud-add-group" src="https://github.com/user-attachments/assets/9e341c1a-962a-48de-a419-cfc2cc3725ee" />
 
 ## Remove a Group
 <img width="1000" alt="token-action-hud-delete-group" src="https://github.com/user-attachments/assets/7b85b5ce-bd11-4609-8a44-d3dd430d6dc3" />
