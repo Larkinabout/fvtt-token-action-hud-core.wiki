@@ -108,8 +108,8 @@ Only applicable when the 'Item Macro' is installed. The options determine whethe
 - **Show item macro only**: The item's original action is replaced by the item macro.
 - **Show original item only**: Item macros are not added to the HUD.
 
-## Mark Active Actions with Asterisk
-When ticked, toggleable actions will be marked with an asterisk (*) when they are active.
+## Mark Active Actions with Icon
+When ticked, toggleable actions will be marked with an check icon when they are active.
 
 ## Debug
 When ticked, debug messages will be logged in the browser console. This setting should be switched off during normal play.
